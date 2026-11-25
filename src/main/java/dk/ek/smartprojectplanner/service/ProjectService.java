@@ -26,7 +26,7 @@ public class ProjectService {
 
 
     public Project getProjectById(int projectId) {
-        return projectRepository.findProjectsByProjectId(projectId);
+        return projectRepository.findProjectByProjectId(projectId);
     }
 
     public void editProject(int projectId, Project project) {
@@ -35,8 +35,6 @@ public class ProjectService {
 
     public List<ProjectSummary> getAllProjectSummaries() {
         List<Project> projects = projectRepository.findAllProjects();
-
-
         return null;
     }
 }

@@ -2,6 +2,7 @@ package dk.ek.smartprojectplanner.repository;
 
 import dk.ek.smartprojectplanner.model.Project;
 import dk.ek.smartprojectplanner.model.Subproject;
+import dk.ek.smartprojectplanner.rowMapper.ProjectRowMapper;
 import dk.ek.smartprojectplanner.rowMapper.SubprojectRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -21,28 +22,14 @@ public class ProjectRepository {
     public List<Project> findAllProjects() {
 
         String sql = """
-        SELECT
-            project_id,
-            project_name,
-            project_description,
-            project_start_date,
-            project_deadline
+        SELECT *
         FROM project
         ORDER BY project_id
         """;
 
-        return jdbcTemplate.query(sql, (rs, rowNum) ->
-                new Project(
-                        rs.getInt("project_id"),
-                        rs.getInt("office_id"),
-                        rs.getString("project_name"),
-                        rs.getString("project_description"),
-                        rs.getDate("project_start_date").toLocalDate(),
-                        rs.getDate("project_deadline").toLocalDate()
-                )
+        return jdbcTemplate.query(sql, new ProjectRowMapper()
         );
-        }
-
+    }
 
     // User story: See all subprojects
     public List<Subproject> findSubprojectsByProjectId(int projectId) {
@@ -62,7 +49,7 @@ public class ProjectRepository {
 
     // User story: Edit project
     // Find one project by ID
-    public Project findProjectsByProjectId(int projectId) {
+    public Project findProjectByProjectId(int projectId) {
 
         String sql = """
         SELECT *
@@ -70,18 +57,10 @@ public class ProjectRepository {
         WHERE project_id = ?
         """;
 
-        List<Project> projects = jdbcTemplate.query(sql, (rs, rowNum) ->
-                        new Project(
-                                rs.getInt("project_id"),
-                                rs.getInt("office_id"),
-                                rs.getString("project_name"),
-                                rs.getString("project_description"),
-                                rs.getDate("project_start_date").toLocalDate(),
-                                rs.getDate("project_deadline").toLocalDate()
-                        ),
+        List<Project> projects = jdbcTemplate.query(sql,
+                new ProjectRowMapper(),
                 projectId
         );
-
         return projects.isEmpty() ? null : projects.get(0);
     }
     // Update an existing project
