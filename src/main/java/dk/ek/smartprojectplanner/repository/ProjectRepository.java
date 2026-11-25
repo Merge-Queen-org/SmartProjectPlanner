@@ -2,8 +2,10 @@ package dk.ek.smartprojectplanner.repository;
 
 import dk.ek.smartprojectplanner.model.Project;
 import dk.ek.smartprojectplanner.model.Subproject;
+import dk.ek.smartprojectplanner.model.Task;
 import dk.ek.smartprojectplanner.rowMapper.ProjectRowMapper;
 import dk.ek.smartprojectplanner.rowMapper.SubprojectRowMapper;
+import dk.ek.smartprojectplanner.rowMapper.TaskRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -28,6 +30,20 @@ public class ProjectRepository {
         """;
 
         return jdbcTemplate.query(sql, new ProjectRowMapper()
+        );
+    }
+    public List<Task> findTasksByProjectId(int projectId){
+        String sql = """
+        SELECT t.*
+        FROM task t
+        JOIN subproject s ON t.subproject_id = s.subproject_id
+        WHERE s.project_id = ?
+        """;
+
+        return jdbcTemplate.query(
+                sql,
+                new TaskRowMapper(),
+                projectId
         );
     }
 
@@ -63,6 +79,15 @@ public class ProjectRepository {
         );
         return projects.isEmpty() ? null : projects.get(0);
     }
+    public void findTaskSummaryByProject(){
+        String sql = """
+        SELECT *
+        FROM project
+        WHERE project_id = ?
+        """;
+
+
+        }
     // Update an existing project
     public void editProject(int projectId, Project project) {
 
@@ -86,8 +111,5 @@ public class ProjectRepository {
                 projectId
         );
     }
-
-
-
 
 }

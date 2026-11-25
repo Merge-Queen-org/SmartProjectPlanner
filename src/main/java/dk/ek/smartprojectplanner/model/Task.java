@@ -5,19 +5,23 @@ import java.time.LocalDate;
 public class Task {
     private int taskId;
     private int subprojectId;
-    private int employeeId;
+    private Integer employeeId;
     private String taskName;
+    private TaskStatus taskStatus;
+    private TaskPriority priority;
     private String taskDescription;
     private int taskEstimatedHours;
     private LocalDate taskStartDate;
     private LocalDate taskDueDate;
 
-    public Task(int taskId, int subprojectId, int employeeId, String taskName, String taskDescription,
-           int taskEstimatedHours, LocalDate taskStartDate, LocalDate taskDueDate ){
+    public Task(int taskId, int subprojectId, Integer employeeId, String taskName, TaskStatus taskStatus, TaskPriority priority,
+                String taskDescription, int taskEstimatedHours, LocalDate taskStartDate, LocalDate taskDueDate ){
         this.taskId = taskId;
         this.subprojectId = subprojectId;
         this.employeeId = employeeId;
         this.taskName = taskName;
+        this.taskStatus = taskStatus;
+        this.priority = priority;
         this.taskDescription = taskDescription;
         this.taskEstimatedHours = taskEstimatedHours;
         this.taskStartDate = taskStartDate;
@@ -40,11 +44,11 @@ public class Task {
         this.subprojectId = subprojectId;
     }
 
-    public int getEmployeeId() {
+    public Integer getEmployeeId() {
         return employeeId;
     }
 
-    public void setEmployeeId(int employeeId) {
+    public void setEmployeeId(Integer employeeId) {
         this.employeeId = employeeId;
     }
 
@@ -55,6 +59,13 @@ public class Task {
     public void setTaskName(String taskName) {
         this.taskName = taskName;
     }
+    public TaskStatus getTaskStatus() {return taskStatus;}
+
+    public void setTaskStatus(TaskStatus taskStatus) {this.taskStatus = taskStatus;}
+
+    public TaskPriority getPriority() {return priority;}
+
+    public void setPriority(TaskPriority priority) {this.priority = priority;}
 
     public String getTaskDescription() {
         return taskDescription;
@@ -87,4 +98,5 @@ public class Task {
     public void setTaskDueDate(LocalDate taskDueDate) {
         this.taskDueDate = taskDueDate;
     }
+    
 }
