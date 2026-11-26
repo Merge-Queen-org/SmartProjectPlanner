@@ -79,15 +79,6 @@ public class ProjectRepository {
         );
         return projects.isEmpty() ? null : projects.get(0);
     }
-    public void findTaskSummaryByProject(){
-        String sql = """
-        SELECT *
-        FROM project
-        WHERE project_id = ?
-        """;
-
-
-        }
     // Update an existing project
     public void editProject(int projectId, Project project) {
 
