@@ -17,22 +17,36 @@
 
 <main>
 <div>
-    project Name
-    project description
+    <h1 th:text="${project.projectName}">  Project Name </h1>
+    <p th:text="${project.projectDescription}"> Project Description</p>
 </div>
+
+    <dl>
     <div>
-        deadline
-        total hour of tasks
-        number of taks
+        <dt>Deadline</dt>
+            <dd th:text="${#temporals.format(project.projectDeadline, ('d MMM'))}"> 15 Mar</dd>
     </div>
 
     <div>
-        Show no subproject yet texts and logo
+        <dt>Total</dt>
+        <dd th:text="${totalHours + ' h'}"> 0 h</dd>
+    </div>
+    <div>
+        <dt>Tasks</dt>
+        <dd th:text="${taskCount}"> 0 </dd>
+    </div>
+    </dl>
+
+    <div th:if="${#lists.isEmpty(subprojects)}">
+        <img th:src="@{/images/empty-subprojects.svg}" alt="No Subprojects Yet">
+       <h2>No Subprojects yet</h2>
+        <p>Start by adding a subproject, for example Frontend or Testing.
+            Then add tasks with estimated hours to it.</p>
+    </div>
+    <div>
+        <a th:href="@{/projects/{projectId}/subprojects/create(projectId=${project.projectId})}">Add Subproject</a>
     </div>
 
-    <div>
-        button "Add subproject"
-    </div>
 </main>
 
 <footer th:replace="~{fragments :: footer}"></footer>
