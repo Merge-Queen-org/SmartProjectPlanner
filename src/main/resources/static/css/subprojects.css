@@ -35,3 +35,10 @@ image{
     text-decoration: none;
     cursor: pointer;
 }
+.subproject-card {
+    background: white;
+    border: 1px solid #e5eaf1;
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
