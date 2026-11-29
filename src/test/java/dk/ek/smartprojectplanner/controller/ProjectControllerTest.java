@@ -32,15 +32,15 @@ class ProjectControllerTest {
     @MockitoBean
     private SubprojectService subprojectService;
 
-
     // falsk service
     @Test
-    void deleteProject_redirectsToFrontPage() throws Exception {
+    void deleteProject_redirectsToProjects() throws Exception {
 
-        // tryk på slet bliver sendt videre til forsiden tjekker om servicen er blevet kaldt
+        // tryk på slet sender videre til projektlisten og tjekker at servicen bliver kaldt
+
         mockMvc.perform(post("/projects/1/delete"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/"));
+                .andExpect(redirectedUrl("/projects"));
 
         verify(projectService).deleteProject(1);
     }
@@ -63,7 +63,7 @@ class ProjectControllerTest {
                                 .param("subprojectDescription", "hckjsgfhw"))
 
                         .andExpect(status().is3xxRedirection())
-                        .andExpect(redirectedUrl("/projects/2/subprojects"));
+                        .andExpect(redirectedUrl("/projects/2/subprojects/all"));
 
         verify(subprojectService).saveNewSubproject(eq(2), any(Subproject.class));
     }

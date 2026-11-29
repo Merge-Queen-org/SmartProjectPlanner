@@ -6,11 +6,7 @@ import dk.ek.smartprojectplanner.service.ProjectService;
 import dk.ek.smartprojectplanner.service.SubprojectService;
 import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class ProjectController {
@@ -43,8 +39,25 @@ public class ProjectController {
         return "overview";
     }
 
-    @GetMapping("/projects/{projectId}/subprojects")
+    // See all subprojects (Jenny's page)
+    @GetMapping("/projects/{projectId}/subprojects/all")
     public String getSubProjects(@PathVariable int projectId, Model model) {
+        Project project = projectService.getProjectById(projectId);
+        if (project == null) return "redirect:/projects";
+
+        model.addAttribute("subprojects",
+                projectService.getSubProjectsByProjectId(projectId));
+
+        model.addAttribute("projectId", projectId);
+
+        model.addAttribute("project", project);
+
+        return "seeAllSubprojects";
+    }
+
+    // Subprojects page with project summary (US6)
+    @GetMapping("/projects/{projectId}/subprojects")
+    public String showSubprojects(@PathVariable int projectId, Model model) {
         Project project = projectService.getProjectById(projectId);
         if (project == null) return "redirect:/projects";
 
@@ -72,18 +85,26 @@ public class ProjectController {
         Subproject subproject = new Subproject(0, projectId, subprojectName, subprojectDescription);
         try {
             subprojectService.saveNewSubproject(projectId, subproject);
-            return "redirect:/projects/" + projectId + "/subprojects";
+            return "redirect:/projects/" + projectId + "/subprojects/all";
         } catch (IllegalArgumentException exception) {
             model.addAttribute("project", projectService.getProjectById(projectId));
             model.addAttribute("error", exception.getMessage());
             return "createSubproject";
         }
     }
+
+    // viser "er du sikker?" siden
+    @GetMapping("/projects/{projectId}/delete")
+    public String showDeleteProject(@PathVariable int projectId, Model model) {
+        model.addAttribute("project", projectService.getProjectById(projectId));
+        return "delete-project";
+    }
+
     // User story: Delete project
     @PostMapping("/projects/{projectId}/delete")
     public String deleteProject(@PathVariable int projectId) {
         projectService.deleteProject(projectId);
-        return "redirect:/";
+        return "redirect:/projects";
     }
 
     // User story: Edit project
