@@ -9,43 +9,56 @@
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/subprojects.css}">
+    <link rel="stylesheet" th:href="@{/css/seeAllSubprojects.css}">
 </head>
 
 <body>
 
-<header class="site-header">
-    <div class="container">
-        <a href="/" class="logo">
-            <span class="dot">S</span>
-            Smart Project Planner
-        </a>
-
-        <nav class="main-nav">
-            <a href="/projects" class="active">Projects</a>
-            <a href="/">Home</a>
-        </nav>
-    </div>
-</header>
+<header th:replace="~{fragments :: header}"></header>
 
 <main>
 <div>
-    project Name
-    project description
+    <h1 class="projectName" th:text="${project.projectName}">  Project Name </h1>
+    <p class="project-description " th:text="${project.projectDescription}"> Project Description</p>
 </div>
+
+    <dl>
     <div>
-        deadline
-        total hour of tasks
-        number of taks
+        <dt class="project-description">Deadline</dt>
+            <dd th:text="${#temporals.format(project.projectDeadline, ('d MMM'))}"> 15 Mar</dd>
     </div>
 
     <div>
-        Show no subproject yet texts and logo
+        <dt class="project-description">Total</dt>
+        <dd th:text="${totalHours + ' h'}"> 0 h</dd>
+    </div>
+    <div>
+        <dt class="project-description">Tasks</dt>
+        <dd th:text="${taskCount}"> 0 </dd>
+    </div>
+    </dl>
+
+    <div th:if="${#lists.isEmpty(subprojects)}">
+        <img th:src="@{/images/empty-subprojects.svg}" alt="No Subprojects Yet">
+       <h2>No Subprojects yet</h2>
+        <p class="project-description">Start by adding a subproject, for example Frontend or Testing.
+            Then add tasks with estimated hours to it.</p>
     </div>
 
-    <div>
-        button "Add subproject"
+    <div th:unless="${#lists.isEmpty(subprojects)}">
+        <div th:each="subproject : ${subprojects}">
+            <h3 th:text="${subproject.subprojectName}">Subproject name</h3>
+            <p th:text="${subproject.subprojectDescription}"> Subproject Description</p>
+        </div>
     </div>
+
+    <div >
+        <a class="add-subproject-button" th:href="@{/projects/{projectId}/subprojects/create(projectId=${project.projectId})}">Add Subproject</a>
+    </div>
+
 </main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
 
 </body>
 </html>
