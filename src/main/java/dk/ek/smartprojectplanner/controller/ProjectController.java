@@ -97,5 +97,22 @@ public class ProjectController {
         subprojectService.saveNewSubproject(projectId, subproject);
         return "redirect:/projects/" + projectId + "/subprojects/all";
     }
-
+    //Display create project form
+    /*we want a dropdown containing Copenhagen, Oslo,
+     New Jersey, Los Angeles and Dallas,
+    we need to retrieve the offices from
+    the database and send them to the HTML page.*/
+    @GetMapping("/projects/create")
+    public String showCreateProjectForm(Model model) {
+        model.addAttribute("offices", //"offices" is the name we give the data.
+                projectService.getAllOffices()); // retrieves the offices from MySQL.
+        return "createProject";
+    }
+    //Save the new project
+    //@ModelAttribute receives the project information from the HTML form and maps it to a Project object.
+    @PostMapping("/projects/create")
+    public String createProject(@ModelAttribute Project project) {
+        projectService.createProject(project);
+        return "redirect:/projects";
+    }
 }
