@@ -119,7 +119,7 @@
             <!-- Edit , See Subprojects and Delete buttons -->
             <div class="project-actions">
                 <!-- See subprojects -->
-                <form th:action="@{/projects/{projectId}/subprojects(projectId=${summary.project.projectId})}"
+                <form th:action="@{/projects/{projectId}/subprojects/all(projectId=${summary.project.projectId})}"
                       method="get">
                     <button type="submit">See subprojects</button>
                 </form>

@@ -4,7 +4,6 @@ import dk.ek.smartprojectplanner.model.Project;
 import dk.ek.smartprojectplanner.model.Subproject;
 import dk.ek.smartprojectplanner.service.ProjectService;
 import dk.ek.smartprojectplanner.service.SubprojectService;
-import org.springframework.dao.DuplicateKeyException;
 import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -13,11 +12,11 @@ import org.springframework.web.bind.annotation.*;
 public class ProjectController {
 
     private final ProjectService projectService;
-    private final SubprojectService subProjectService;
+    private final SubprojectService subprojectService;
 
     public ProjectController(ProjectService projectService, SubprojectService subprojectService) { // constructor injection
         this.projectService = projectService;
-        this.subProjectService = subprojectService;
+        this.subprojectService = subprojectService;
     }
 
     @GetMapping("/")
@@ -36,7 +35,7 @@ public class ProjectController {
         return "projects";
     }
 
-    @GetMapping("/projects/{projectId}/subprojects")
+    @GetMapping("/projects/{projectId}/subprojects/all")
     public String getSubProjects(@PathVariable int projectId, Model model) {
 
         model.addAttribute("subprojects",
@@ -95,8 +94,8 @@ public class ProjectController {
     public String createSubproject(@PathVariable int projectId, @RequestParam String subprojectName,
                                    @RequestParam(required = false) String subprojectDescription) {
         Subproject subproject = new Subproject(0, projectId, subprojectName, subprojectDescription);
-        subProjectService.saveNewSubproject(projectId, subproject);
-        return "redirect:/projects/" + projectId + "/subprojects";
+        subprojectService.saveNewSubproject(projectId, subproject);
+        return "redirect:/projects/" + projectId + "/subprojects/all";
     }
 
 }
