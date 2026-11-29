@@ -39,7 +39,7 @@ public class SubprojectController {
         Subproject subproject = new Subproject(0, projectId, subprojectName, subprojectDescription);
         try {
             subprojectService.saveNewSubproject(projectId, subproject);
-            return "redirect:/projects/" + projectId + "/subprojects/all";
+            return "redirect:/projects/" + projectId + "/seeAllSubprojects";
         } catch (IllegalArgumentException exception) {
             model.addAttribute("project", projectService.getProjectById(projectId));
             model.addAttribute("error", exception.getMessage());
