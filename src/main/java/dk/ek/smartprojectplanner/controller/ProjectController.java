@@ -1,7 +1,6 @@
 package dk.ek.smartprojectplanner.controller;
 
 import dk.ek.smartprojectplanner.model.Project;
-import dk.ek.smartprojectplanner.model.Subproject;
 import dk.ek.smartprojectplanner.service.ProjectService;
 import dk.ek.smartprojectplanner.service.SubprojectService;
 import org.springframework.ui.Model;
@@ -12,11 +11,9 @@ import org.springframework.web.bind.annotation.*;
 public class ProjectController {
 
     private final ProjectService projectService;
-    private final SubprojectService subprojectService;
 
-    public ProjectController(ProjectService projectService, SubprojectService subprojectService) { // constructor injection
+    public ProjectController(ProjectService projectService) { // constructor injection
         this.projectService = projectService;
-        this.subprojectService = subprojectService;
     }
 
     @GetMapping("/")
@@ -54,44 +51,6 @@ public class ProjectController {
         model.addAttribute("project", project);
 
         return "seeAllSubprojects";
-    }
-
-    // Subprojects page with project summary (US6)
-    @GetMapping("/projects/{projectId}/subprojects")
-    public String showSubprojects(@PathVariable int projectId, Model model) {
-        Project project = projectService.getProjectById(projectId);
-        if (project == null) return "redirect:/projects";
-
-        model.addAttribute("subprojects", projectService.getSubProjectsByProjectId(projectId));
-        model.addAttribute("project", project);
-        model.addAttribute("taskCount", 3);
-        model.addAttribute("totalHours", 5);
-        return "subprojects";
-    }
-
-    @GetMapping("/projects/{projectId}/subprojects/create")
-    public String createSubprojects(@PathVariable int projectId, Model model){
-        Project project = projectService.getProjectById(projectId);
-        if (project == null) return "redirect:/projects";
-        model.addAttribute("project", project);
-        return "createSubproject";
-    }
-
-    @PostMapping("/projects/{projectId}/subprojects/create")
-    public String createSubproject (@PathVariable int projectId,
-                                    @RequestParam String subprojectName,
-                                    @RequestParam(required = false) String subprojectDescription,
-                                    Model model) {
-
-        Subproject subproject = new Subproject(0, projectId, subprojectName, subprojectDescription);
-        try {
-            subprojectService.saveNewSubproject(projectId, subproject);
-            return "redirect:/projects/" + projectId + "/subprojects/all";
-        } catch (IllegalArgumentException exception) {
-            model.addAttribute("project", projectService.getProjectById(projectId));
-            model.addAttribute("error", exception.getMessage());
-            return "createSubproject";
-        }
     }
 
     // viser "er du sikker?" siden
