@@ -43,12 +43,12 @@ public class ProjectController {
         Project project = projectService.getProjectById(projectId);
         if (project == null) return "redirect:/projects";
 
-        model.addAttribute("subprojects",
-                projectService.getSubProjectsByProjectId(projectId));
+        model.addAttribute("subprojects", projectService.getSubProjectsByProjectId(projectId));
 
         model.addAttribute("projectId", projectId);
-
         model.addAttribute("project", project);
+        model.addAttribute("taskCount", 3);
+        model.addAttribute("totalHours", 5);
 
         return "seeAllSubprojects";
     }
