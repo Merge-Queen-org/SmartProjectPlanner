@@ -1,5 +1,6 @@
 package dk.ek.smartprojectplanner.service;
 
+import dk.ek.smartprojectplanner.model.Office;
 import dk.ek.smartprojectplanner.model.Project;
 import dk.ek.smartprojectplanner.model.ProjectSummary;
 import dk.ek.smartprojectplanner.model.Subproject;
@@ -18,6 +19,13 @@ public class ProjectService {
 
     public List<Subproject> getSubProjectsByProjectId(int projectId) {
         return projectRepository.findSubprojectsByProjectId(projectId);
+    }
+
+    public void createProject(Project project) {
+    projectRepository.createProject(project);
+    }
+    public List<Office> getAllOffices() {
+        return projectRepository.findAllOffices();
     }
 
     public void deleteProject(int projectId) {

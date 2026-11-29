@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Project - Smart Project Planner</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/createProject.css}">
+</head>
+
+<body>
+
+<!-- Reuse shared header -->
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="edit-container">
+
+    <div class="edit-header">
+        <h1>Create New Project</h1>
+        <p>Enter the details for your new project.</p>
+    </div>
+
+    <div class="edit-card">
+
+        <form th:action="@{/projects/create}" method="post">
+
+            <div class="form-group">
+                <label for="projectName">Project Name</label>
+                <input type="text" id="projectName" name="projectName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="projectDescription">Description</label>
+                <textarea id="projectDescription"
+                          name="projectDescription"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="officeId">Office</label>
+                <select id="officeId" name="officeId" required>
+                    <option value="">Select an office</option>
+
+                    <option th:each="office : ${offices}"
+                            th:value="${office.officeId}"
+                            th:text="${office.officeName + ' - ' + office.officeCountry}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="projectStartDate">Start Date</label>
+                <input type="date" id="projectStartDate"
+                       name="projectStartDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="projectDeadline">Deadline</label>
+                <input type="date" id="projectDeadline"
+                       name="projectDeadline" required>
+            </div>
+
+            <div class="form-actions">
+                <a th:href="@{/projects}" class="cancel-button">Cancel</a>
+                <button type="submit" class="save-button">Create Project</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<!-- Reuse shared footer -->
+<div th:replace="~{fragments :: footer}"></div>
+
+</body>
+</html>
