@@ -43,8 +43,16 @@
         <p class="project-description">Start by adding a subproject, for example Frontend or Testing.
             Then add tasks with estimated hours to it.</p>
     </div>
-    <div class="add-subproject-button">
-        <a th:href="@{/projects/{projectId}/subprojects/create(projectId=${project.projectId})}">Add Subproject</a>
+
+    <div th:unless="${#lists.isEmpty(subprojects)}">
+        <div th:each="subproject : ${subprojects}">
+            <h3 th:text="${subproject.subprojectName}">Subproject name</h3>
+            <p th:text="${subproject.subprojectDescription}"> Subproject Description</p>
+        </div>
+    </div>
+
+    <div >
+        <a class="add-subproject-button" th:href="@{/projects/{projectId}/subprojects/create(projectId=${project.projectId})}">Add Subproject</a>
     </div>
 
 </main>
