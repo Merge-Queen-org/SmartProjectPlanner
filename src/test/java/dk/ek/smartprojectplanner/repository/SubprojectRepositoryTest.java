@@ -25,12 +25,15 @@ public class SubprojectRepositoryTest {
         Subproject subproject = new Subproject(0,1,"Backend", "API");
         Subproject subproject1 = new Subproject(3,1,"Backend", "Testing");
 
+        Integer before = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM subproject WHERE project_id = 1",Integer.class);
+
         subprojectRepository.saveNewSubproject(subproject);
         subprojectRepository.saveNewSubproject(subproject1);
 
-        Integer numberOfSubprojects = jdbcTemplate.queryForObject(
+        Integer after = jdbcTemplate.queryForObject(
                 "SELECT COUNT(*) FROM subproject WHERE project_id = 1",Integer.class);
 
-        assertEquals(4,numberOfSubprojects);
+        assertEquals(before + 2, after);
     }
 }
