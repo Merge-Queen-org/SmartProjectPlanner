@@ -2,7 +2,6 @@ package dk.ek.smartprojectplanner.controller;
 
 import dk.ek.smartprojectplanner.model.Project;
 import dk.ek.smartprojectplanner.service.ProjectService;
-import dk.ek.smartprojectplanner.service.SubprojectService;
 import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -43,12 +42,12 @@ public class ProjectController {
         Project project = projectService.getProjectById(projectId);
         if (project == null) return "redirect:/projects";
 
-        model.addAttribute("subprojects",
-                projectService.getSubProjectsByProjectId(projectId));
+        model.addAttribute("subprojects", projectService.getSubProjectsByProjectId(projectId));
 
         model.addAttribute("projectId", projectId);
-
         model.addAttribute("project", project);
+        model.addAttribute("taskCount", 3);
+        model.addAttribute("totalHours", 5);
 
         return "seeAllSubprojects";
     }

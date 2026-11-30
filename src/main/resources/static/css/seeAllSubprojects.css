@@ -79,7 +79,7 @@
 
 .subproject-actions {
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
     margin-top: 22px;
 }
 
@@ -98,9 +98,98 @@
     background: #1e40af;
 }
 
+/* Empty state: white card with centered content */
 .empty-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 24px;
+    padding: 48px 24px;
+    background: white;
+    border: 1px solid #E5EAF1;
+    border-radius: 14px;
     color: #64748b;
-    margin-top: 25px;
+}
+
+.empty-message img {
+    width: 220px;
+    max-width: 100%;
+}
+
+.empty-message h2 {
+    margin: 16px 0 8px;
+    font-size: 20px;
+    color: #111827;
+}
+
+.empty-message p {
+    max-width: 420px;
+    margin: 0 0 22px;
+    line-height: 1.5;
+}
+
+.empty-message .subproject-actions {
+    margin-top: 0;
+}
+
+.empty-message .button {
+    margin: 0;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Header: name and description on the left, stats on the right */
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.subprojects-page .project-name {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.project-description {
+    margin: 0;
+    font-size: 15px;
+    color: #52606D;
+}
+
+.project-stats {
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    margin: 0 0 4px auto;
+    padding: 0;
+}
+
+.project-stats div {
+    text-align: left;
+}
+
+.project-stats dt {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #52606D;
+}
+
+.project-stats dd {
+    margin: 4px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
 }
 
 @media (max-width: 600px) {

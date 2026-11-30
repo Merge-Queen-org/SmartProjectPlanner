@@ -22,18 +22,6 @@ public class SubprojectController {
         this.subprojectService = subprojectService;
     }
 
-    @GetMapping("/projects/{projectId}/subprojects")
-    public String showSubprojects(@PathVariable int projectId, Model model) {
-        Project project = projectService.getProjectById(projectId);
-        if (project == null) return "redirect:/projects";
-
-        model.addAttribute("subprojects", projectService.getSubProjectsByProjectId(projectId));
-        model.addAttribute("project", project);
-        model.addAttribute("taskCount", 3);
-        model.addAttribute("totalHours", 5);
-        return "subprojects";
-    }
-
     @GetMapping("/projects/{projectId}/subprojects/create")
     public String createSubprojects(@PathVariable int projectId, Model model){
         Project project = projectService.getProjectById(projectId);
@@ -51,7 +39,7 @@ public class SubprojectController {
         Subproject subproject = new Subproject(0, projectId, subprojectName, subprojectDescription);
         try {
             subprojectService.saveNewSubproject(projectId, subproject);
-            return "redirect:/projects/" + projectId + "/subprojects/all";
+            return "redirect:/projects/" + projectId + "/seeAllSubprojects";
         } catch (IllegalArgumentException exception) {
             model.addAttribute("project", projectService.getProjectById(projectId));
             model.addAttribute("error", exception.getMessage());

@@ -9,6 +9,7 @@
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/showAllProjects.css}">
+    <link rel="stylesheet" th:href="@{/css/seeAllSubprojects.css}">
 
 </head>
 
@@ -19,29 +20,44 @@
 
 <main class="subprojects-page">
 
-    <!-- Project name -->
-    <h1 th:text="'Subprojects for ' + ${project.projectName}">
-        Subprojects
-    </h1>
+    <div class="project-header">
+        <!-- Project name -->
+        <div>
+            <h1 class="project-name" th:text="${project.projectName}">Project Name</h1>
+            <p class="project-description" th:text="${project.projectDescription}">Project Description</p>
+        </div>
 
-    <p class="page-description">
-        Manage the subprojects belonging to this project.
-    </p>
-
-    <!-- Add Subproject button -->
-    <div class="subproject-actions">
-        <form th:action="@{/projects/{id}/subprojects/create(id=${project.projectId})}" method="get">
-            <button type="submit" class="button create-button">
-                + Add subproject
-            </button>
-        </form>
+        <!-- Project stats -->
+        <dl class="project-stats">
+            <div>
+                <dt>Deadline</dt>
+                <dd th:text="${#temporals.format(project.projectDeadline, 'd MMM')}">15 Mar</dd>
+            </div>
+            <div>
+                <dt>Total</dt>
+                <dd th:text="${totalHours + ' h'}">0 h</dd>
+            </div>
+            <div>
+                <dt>Tasks</dt>
+                <dd th:text="${taskCount}">0</dd>
+            </div>
+        </dl>
     </div>
 
     <!-- No subprojects message -->
-    <p class="empty-message"
-       th:if="${#lists.isEmpty(subprojects)}">
-        No subprojects yet.
-    </p>
+    <div class ="empty-message" th:if="${#lists.isEmpty(subprojects)}">
+        <img th:src="@{/images/empty-subprojects.svg}" alt="No subprojects yet">
+        <h2>No Subprojects yet</h2>
+        <p>Start by adding a subproject, for example Frontend or Testing.
+            Then add tasks with estimated hours to it.</p>
+        <!-- Add Subproject button -->
+        <div class="subproject-actions">
+            <form th:action="@{/projects/{id}/subprojects/create(id=${project.projectId})}" method="get">
+                <button type="submit" class="button create-button"> + Add subproject </button>
+            </form>
+        </div>
+    </div>
+
 
     <!-- Subproject cards -->
     <div class="subproject-grid">
