@@ -11,6 +11,8 @@ public class Project {
     private LocalDate projectStartDate;
     private LocalDate projectDeadline;
 
+//No-argument constructor
+   //Used by Spring when it creates a Project object through @ModelAttribute.
     public Project() {
     }
 
