@@ -237,6 +237,42 @@ body {
     background: #b91c1c;
 }
 
+.inner-delete-summary-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin: 20px 0;
+}
+
+.inner-delete-summary-card div {
+    padding: 0;
+    text-align: center;
+}
+
+.inner-delete-summary-card dt {
+    color: #6b7280;
+}
+
+.inner-delete-summary-card dd {
+    margin: 7px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.delete-text strong {
+    color: #000;
+}
+
+.delete-buttons button.button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
 .delete-buttons .button.light {
     border: 1px solid #d1d5db;
 }
