@@ -50,4 +50,8 @@ public class SubprojectService {
     public boolean deleteSubproject(int subprojectId){
         return subprojectRepository.deleteSubproject(subprojectId);
     }
+
+    public boolean updateSubproject(int subprojectId, Subproject subproject ){
+        return subprojectRepository.updateSubproject(subprojectId, subproject);
+    }
 }

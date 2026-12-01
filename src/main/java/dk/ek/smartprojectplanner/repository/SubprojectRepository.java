@@ -1,5 +1,6 @@
 package dk.ek.smartprojectplanner.repository;
 
+import dk.ek.smartprojectplanner.model.Project;
 import dk.ek.smartprojectplanner.model.Subproject;
 import dk.ek.smartprojectplanner.rowMapper.SubprojectRowMapper;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -40,5 +41,21 @@ public class SubprojectRepository {
                 "DELETE FROM subproject WHERE subproject_id = ?",
                 subprojectId
         ) > 0;
+    }
+
+    public boolean updateSubproject(int subprojectId, Subproject subproject) {
+
+        String sql = """
+        UPDATE subproject
+        SET subproject_name = ?,
+            subproject_description = ?
+        WHERE subproject_id = ?
+        """;
+
+        return jdbcTemplate.update(
+                sql,
+                subproject.getSubprojectName(),
+                subproject.getSubprojectDescription(),
+                subprojectId) > 0;
     }
 }

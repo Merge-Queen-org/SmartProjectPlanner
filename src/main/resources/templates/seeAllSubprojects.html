@@ -79,8 +79,9 @@
                 </div>
 
                 <div class="subproject-icons">
-                    <form>
-                        <button type="button" class="icon-button" title="Edit" aria-label="Edit subproject">
+                    <form th:action="@{/subprojects/{subprojectId}/update(subprojectId=${subproject.subprojectId})}"
+                          method="get">
+                        <button type="submit" class="icon-button" title="Edit" aria-label="Edit subproject">
                             <img th:src="@{/images/icon-edit.svg}" alt="" width="16" height="16">
                         </button>
                     </form>

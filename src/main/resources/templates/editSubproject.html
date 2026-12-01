@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Update subproject - Smart Project Planner</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/createSupproject.css}">
+
+</head>
+
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main>
+    <form class="form-card-create-subproject" method="post"
+          th:action="@{/subprojects/{subprojectId}/update(subprojectId=${subproject.subprojectId})}">
+
+        <div class="form-header">
+            <div>
+                <p th:text="${project.projectName}">Project name</p>
+                <h2 >Edit Subproject</h2>
+            </div>
+            <a class="form-close" aria-label="Close"
+               th:href="@{/projects/{projectId}/subprojects/all(projectId=${project.projectId})}">✕</a>
+        </div>
+
+        <div class="form-body">
+            <p th:if="${error}" th:text="${error}"></p>
+            <label for="subprojectName"> Subproject Name</label>
+            <input id="subprojectName" name="subprojectName" th:value="${subproject.subprojectName}"
+                   placeholder="e.g. Frontend, Testing, Database"
+                   required maxlength="100" pattern=".*\S.*"
+                   title="Name must not be blank">
+        </div>
+        <div>
+            <label for="subprojectDescription" >Subproject Description</label>
+            <textarea id="subprojectDescription" name="subprojectDescription"
+                      th:text="${subproject.subprojectDescription}"
+                      placeholder="Add a more detailed description"
+                      maxlength="1000"></textarea>
+        </div>
+
+        <div class="form-footer-buttons">
+            <a th:href="@{/projects/{projectId}/subprojects/all(projectId=${project.projectId})}">Cancel</a>
+            <button type="submit">Save changes</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
