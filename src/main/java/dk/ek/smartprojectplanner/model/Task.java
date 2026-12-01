@@ -14,7 +14,9 @@ public class Task {
     private LocalDate taskStartDate;
     private LocalDate taskDueDate;
 
-
+public Task() {
+    }
+    
     public Task(int taskId, int subprojectId, int employeeId, String taskName, TaskStatus taskStatus,
                 TaskPriority priority,String taskDescription, int taskEstimatedHours, LocalDate taskStartDate, LocalDate taskDueDate ){
         this.taskId = taskId;
