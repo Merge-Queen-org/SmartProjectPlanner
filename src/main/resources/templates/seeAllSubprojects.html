@@ -65,14 +65,34 @@
         <div class="subproject-card"
              th:each="subproject : ${subprojects}">
 
-            <h2 th:text="${subproject.subprojectName}">
-                Subproject name
-            </h2>
+            <!-- Name, description and the Edit/Delete icons on the same level -->
+            <div class="subproject-header">
+                <div class="subproject-title">
+                    <h2 th:text="${subproject.subprojectName}">
+                        Subproject name
+                    </h2>
 
-            <p class="subproject-description"
-               th:text="${subproject.subprojectDescription}">
-                Subproject description
-            </p>
+                    <p class="subproject-description"
+                       th:text="${subproject.subprojectDescription}">
+                        Subproject description
+                    </p>
+                </div>
+
+                <div class="subproject-icons">
+                    <form>
+                        <button type="button" class="icon-button" title="Edit" aria-label="Edit subproject">
+                            <img th:src="@{/images/icon-edit.svg}" alt="" width="16" height="16">
+                        </button>
+                    </form>
+
+                    <form th:action="@{/subprojects/{subprojectId}/delete(subprojectId=${subproject.subprojectId})}"
+                          method="get">
+                        <button type="submit" class="icon-button icon-button-delete" title="Delete" aria-label="Delete subproject">
+                            <img th:src="@{/images/icon-delete.svg}" alt="" width="16" height="16">
+                        </button>
+                    </form>
+                </div>
+            </div>
 
             <!-- Status and Priority -->
             <div class="subproject-info">
@@ -92,18 +112,10 @@
             <!-- Subproject actions -->
             <div class="project-actions">
                 <form th:action="@{/subprojects/{id}/tasks/create(id=${subproject.subprojectId})}" method="get">
-                    <button type="submit">+ Add task</button>
+                    <button type="submit" class="btn">+ Add task</button>
                 </form>
                 <form th:action="@{/subprojects/{id}/tasks(id=${subproject.subprojectId})}" method="get">
-                    <button type="submit">See Tasks</button>
-                </form>
-
-                <form>
-                    <button type="button">Edit</button>
-                </form>
-
-                <form>
-                    <button type="button">Delete</button>
+                    <button type="submit" class="btn">See Tasks</button>
                 </form>
 
             </div>

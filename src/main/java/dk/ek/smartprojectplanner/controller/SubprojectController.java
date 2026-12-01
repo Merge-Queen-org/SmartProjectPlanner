@@ -23,7 +23,7 @@ public class SubprojectController {
     }
 
     @GetMapping("/projects/{projectId}/subprojects/create")
-    public String createSubprojects(@PathVariable int projectId, Model model){
+    public String createSubprojects(@PathVariable int projectId, Model model) {
         Project project = projectService.getProjectById(projectId);
         if (project == null) return "redirect:/projects";
         model.addAttribute("project", project);
@@ -31,10 +31,10 @@ public class SubprojectController {
     }
 
     @PostMapping("/projects/{projectId}/subprojects/create")
-    public String createSubproject (@PathVariable int projectId,
-                                    @RequestParam String subprojectName,
-                                    @RequestParam(required = false) String subprojectDescription,
-                                    Model model) {
+    public String createSubproject(@PathVariable int projectId,
+                                   @RequestParam String subprojectName,
+                                   @RequestParam(required = false) String subprojectDescription,
+                                   Model model) {
 
         Subproject subproject = new Subproject(0, projectId, subprojectName, subprojectDescription);
         try {
@@ -45,5 +45,27 @@ public class SubprojectController {
             model.addAttribute("error", exception.getMessage());
             return "createSubproject";
         }
+    }
+
+    @GetMapping("/subprojects/{subprojectId}/delete")
+    public String showDeleteSubproject(@PathVariable int subprojectId, Model model) {
+        Subproject subproject = subprojectService.findSubprojectById(subprojectId);
+        if (subproject == null) return "redirect:/projects";
+        Project project = projectService.getProjectById(subproject.getProjectId());
+        if (project == null) return "redirect:/projects";
+        model.addAttribute("project", project);
+        model.addAttribute("subproject", subproject);
+        // TODO: replace with real task count and total hours (needs TaskService)
+        model.addAttribute("taskCount", 3);
+        model.addAttribute("totalHours", 5);
+        return "deleteSubproject";
+    }
+
+    @PostMapping("/subprojects/{subprojectId}/delete")
+    public String deleteSubproject(@PathVariable int subprojectId) {
+        Subproject subproject = subprojectService.findSubprojectById(subprojectId);
+        if (subproject == null) return "redirect:/projects";
+        subprojectService.deleteSubproject(subprojectId);
+        return "redirect:/projects/" + subproject.getProjectId() + "/subprojects/all";
     }
 }
