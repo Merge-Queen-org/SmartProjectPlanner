@@ -1,5 +1,6 @@
 package dk.ek.smartprojectplanner.service;
 
+import dk.ek.smartprojectplanner.model.Employee;
 import dk.ek.smartprojectplanner.model.Subtask;
 import dk.ek.smartprojectplanner.model.Task;
 import dk.ek.smartprojectplanner.repository.TaskRepository;
@@ -30,6 +31,19 @@ public class TaskService {
     // gemmer ændringer
     public void updateTask(Task task) {
         taskRepository.updateTask(task);
+    }
+
+    // henter alle medarbejdere
+    public List<Employee> findAllEmployees() {
+        return taskRepository.findAllEmployees();
+    }
+
+    // finder medarbejder ud fra det indtastede navn, opretter hvis den ikke findes (0 = ingen)
+    public int resolveEmployeeId(String name) {
+        if (name == null || name.isBlank()) {
+            return 0;
+        }
+        return taskRepository.findOrCreateEmployee(name.trim());
     }
 
     // gemmer en ny subtask

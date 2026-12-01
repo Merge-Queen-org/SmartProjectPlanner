@@ -14,6 +14,24 @@
         <label>Name</label>
         <input name="name" th:value="${task.taskName}" required>
 
+        <label>Assignee</label>
+        <input name="assignee" list="employee-list" th:value="${assigneeName}" placeholder="Type a name (leave empty for unassigned)" autocomplete="off">
+        <datalist id="employee-list">
+            <option th:each="e : ${employees}" th:value="${e.employeeName}"></option>
+        </datalist>
+
+        <label>Status</label>
+        <select name="taskStatus" required>
+            <option th:each="v : ${T(dk.ek.smartprojectplanner.model.TaskStatus).values()}"
+                    th:value="${v}" th:text="${v}" th:selected="${v == task.taskStatus}"></option>
+        </select>
+
+        <label>Priority</label>
+        <select name="priority" required>
+            <option th:each="v : ${T(dk.ek.smartprojectplanner.model.TaskPriority).values()}"
+                    th:value="${v}" th:text="${v}" th:selected="${v == task.priority}"></option>
+        </select>
+
         <label>Description</label>
         <textarea name="description" rows="3" th:text="${task.taskDescription}"></textarea>
 
