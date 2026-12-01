@@ -220,13 +220,26 @@
     padding: 17px;
 }
 
-/* Add task and See Tasks */
-.project-actions form button.btn {
+/* Add task, See Tasks and Back */
+.project-actions form button.btn,
+.back-actions form button.btn {
     border: 1px solid #dce5f2;
     color: #263b4a;
 }
 
-.project-actions form button.btn:hover {
+/* Back button: same base look as the buttons inside .project-actions */
+.back-actions button {
+    background: #ffffff;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.project-actions form button.btn:hover,
+.back-actions form button.btn:hover {
     background: #f1f5fa;
 }
 
@@ -256,6 +269,12 @@
 .icon-button-delete:hover {
     background: #fff4f4;
     color: #B42318;
+}
+
+/* Back button at the bottom of the page */
+.back-actions {
+    margin-top: 2rem;
+    text-align: left;
 }
 
 /* ===== Responsive  */
