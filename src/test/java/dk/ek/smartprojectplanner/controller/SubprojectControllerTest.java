@@ -4,6 +4,7 @@ import dk.ek.smartprojectplanner.model.Project;
 import dk.ek.smartprojectplanner.model.Subproject;
 import dk.ek.smartprojectplanner.service.ProjectService;
 import dk.ek.smartprojectplanner.service.SubprojectService;
+import dk.ek.smartprojectplanner.service.TaskService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -30,6 +31,9 @@ class SubprojectControllerTest {
 
     @MockitoBean
     private SubprojectService subprojectService;
+
+    @MockitoBean
+    private TaskService taskService;
 
     @Test
     void createSubprojects() throws Exception {

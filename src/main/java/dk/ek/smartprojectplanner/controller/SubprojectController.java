@@ -2,21 +2,28 @@ package dk.ek.smartprojectplanner.controller;
 
 import dk.ek.smartprojectplanner.model.Project;
 import dk.ek.smartprojectplanner.model.Subproject;
+import dk.ek.smartprojectplanner.model.Task;
 import dk.ek.smartprojectplanner.service.ProjectService;
 import dk.ek.smartprojectplanner.service.SubprojectService;
+import dk.ek.smartprojectplanner.service.TaskService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Controller
 public class SubprojectController {
 
     private final ProjectService projectService;
     private final SubprojectService subprojectService;
+    private final TaskService taskService;
 
-    public SubprojectController(ProjectService projectService, SubprojectService subprojectService) { // constructor injection
+    public SubprojectController(ProjectService projectService, SubprojectService subprojectService,
+                                TaskService taskService) { // constructor injection
         this.projectService = projectService;
         this.subprojectService = subprojectService;
+        this.taskService = taskService;
     }
 
     @GetMapping("/projects/{projectId}/subprojects/create")
@@ -58,7 +65,7 @@ public class SubprojectController {
 
 
     @PostMapping("/subprojects/{subprojectId}/update")
-    public String UpdateSubproject(@PathVariable int subprojectId,
+    public String updateSubproject(@PathVariable int subprojectId,
                                    @RequestParam String subprojectName,
                                    @RequestParam (required = false) String subprojectDescription) {
         Subproject existingSubproject = subprojectService.findSubprojectById(subprojectId);
@@ -76,12 +83,12 @@ public class SubprojectController {
         if (project == null) return "redirect:/projects";
         model.addAttribute("project", project);
         model.addAttribute("subproject", subproject);
-        // TODO: replace with real task count and total hours (needs TaskService)
-        model.addAttribute("taskCount", 3);
-        model.addAttribute("totalHours", 5);
+        List<Task> tasks = taskService.findTasksBySubprojectId(subprojectId);
+        model.addAttribute("taskCount", tasks.size());
+        model.addAttribute("totalHours", tasks.stream().mapToInt(Task::getTaskEstimatedHours).sum());
         return "deleteSubproject";
+    }
 
-}
     @PostMapping("/subprojects/{subprojectId}/delete")
     public String deleteSubproject(@PathVariable int subprojectId) {
         Subproject subproject = subprojectService.findSubprojectById(subprojectId);

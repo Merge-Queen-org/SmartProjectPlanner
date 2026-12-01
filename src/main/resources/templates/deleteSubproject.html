@@ -36,13 +36,11 @@
         </div>
     </dl>
 
-    <div >
-        <form th:action="@{/subprojects/{subprojectId}/delete(subprojectId=${subproject.subprojectId})}"
-              method="post" class="delete-buttons">
-            <a class="button light" th:href="@{/projects/{projectId}/subprojects/all(projectId=${project.projectId})}">Back</a>
-            <button class="button danger" type="submit"> Delete Subproject</button>
-        </form>
-    </div>
+    <form th:action="@{/subprojects/{subprojectId}/delete(subprojectId=${subproject.subprojectId})}"
+          method="post" class="delete-buttons">
+        <a class="button light" th:href="@{/projects/{projectId}/subprojects/all(projectId=${project.projectId})}">Back</a>
+        <button class="button danger" type="submit">Delete Subproject</button>
+    </form>
 
 </main>
 
