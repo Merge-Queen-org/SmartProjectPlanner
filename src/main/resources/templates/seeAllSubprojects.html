@@ -25,23 +25,27 @@
         <div>
             <h1 class="project-name" th:text="${project.projectName}">Project Name</h1>
             <p class="project-description" th:text="${project.projectDescription}">Project Description</p>
+
+            <!-- Deadline, Total and Tasks -->
+            <dl class="project-stats">
+                <div>
+                    <dt>Deadline</dt>
+                    <dd th:text="${#temporals.format(project.projectDeadline, 'd MMM')}">15 Mar</dd>
+                </div>
+                <div>
+                    <dt>Total</dt>
+                    <dd th:text="${totalHours + ' h'}">0 h</dd>
+                </div>
+                <div>
+                    <dt>Tasks</dt>
+                    <dd th:text="${taskCount}">0</dd>
+                </div>
+            </dl>
         </div>
 
-        <!-- Project stats -->
-        <dl class="project-stats">
-            <div>
-                <dt>Deadline</dt>
-                <dd th:text="${#temporals.format(project.projectDeadline, 'd MMM')}">15 Mar</dd>
-            </div>
-            <div>
-                <dt>Total</dt>
-                <dd th:text="${totalHours + ' h'}">0 h</dd>
-            </div>
-            <div>
-                <dt>Tasks</dt>
-                <dd th:text="${taskCount}">0</dd>
-            </div>
-        </dl>
+        <!-- Add Subproject button, top right -->
+        <a th:href="@{/projects/{id}/subprojects/create(id=${project.projectId})}"
+           class="add-subproject-button">+ Add subproject</a>
     </div>
 
     <!-- No subprojects message -->
