@@ -8,11 +8,30 @@
 <body>
 
 <main class="card">
+    <a class="close-x" th:href="${projectId != null} ? @{/projects/{id}/subprojects/all(id=${projectId})} : @{/projects}" aria-label="Cancel" title="Cancel">&times;</a>
     <h2>Create task</h2>
 
     <form th:action="@{/subprojects/{id}/tasks/create(id=${subprojectId})}" method="post">
         <label>Name</label>
         <input name="name" placeholder="e.g. Design the booking page" required>
+
+        <label>Assignee</label>
+        <input name="assignee" list="employee-list" placeholder="Type a name (leave empty for unassigned)" autocomplete="off">
+        <datalist id="employee-list">
+            <option th:each="e : ${employees}" th:value="${e.employeeName}"></option>
+        </datalist>
+
+        <label>Status</label>
+        <select name="taskStatus" required>
+            <option th:each="v : ${T(dk.ek.smartprojectplanner.model.TaskStatus).values()}"
+                    th:value="${v}" th:text="${v}" th:selected="${v.name() == 'TODO'}"></option>
+        </select>
+
+        <label>Priority</label>
+        <select name="priority" required>
+            <option th:each="v : ${T(dk.ek.smartprojectplanner.model.TaskPriority).values()}"
+                    th:value="${v}" th:text="${v}" th:selected="${v.name() == 'MEDIUM'}"></option>
+        </select>
 
         <label>Description</label>
         <textarea name="description" rows="3"></textarea>

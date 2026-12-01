@@ -1,10 +1,17 @@
 package dk.ek.smartprojectplanner.repository;
 
+import dk.ek.smartprojectplanner.model.Employee;
 import dk.ek.smartprojectplanner.model.Subtask;
 import dk.ek.smartprojectplanner.model.Task;
+import dk.ek.smartprojectplanner.rowMapper.EmployeeRowMapper;
 import dk.ek.smartprojectplanner.rowMapper.TaskRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
+
+import java.sql.PreparedStatement;
+import java.sql.Statement;
 
 import java.util.List;
 
@@ -20,11 +27,14 @@ public class TaskRepository {
     // User story 5: Opret opgave
     public void createTask(Task task) {
         // gem ny opgave
-        String sql = "INSERT INTO task (subproject_id, task_name, task_description, " +
-                "task_estimated_hours, task_start_date, task_due_date) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO task (subproject_id, employee_id, task_name, task_status, task_priority, " +
+                "task_description, task_estimated_hours, task_start_date, task_due_date) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         jdbcTemplate.update(sql,
                 task.getSubprojectId(),
+                task.getEmployeeId() == 0 ? null : task.getEmployeeId(),
                 task.getTaskName(),
+                task.getTaskStatus().name(),
+                task.getPriority().name(),
                 task.getTaskDescription(),
                 task.getTaskEstimatedHours(),
                 task.getTaskStartDate(),
@@ -39,10 +49,33 @@ public class TaskRepository {
 
     // gemmer ændringerne
     public void updateTask(Task task) {
-        String sql = "UPDATE task SET task_name = ?, task_description = ?, task_estimated_hours = ?, " +
+        String sql = "UPDATE task SET employee_id = ?, task_name = ?, task_status = ?, task_priority = ?, task_description = ?, task_estimated_hours = ?, " +
                 "task_start_date = ?, task_due_date = ? WHERE task_id = ?";
-        jdbcTemplate.update(sql, task.getTaskName(), task.getTaskDescription(), task.getTaskEstimatedHours(),
-                task.getTaskStartDate(), task.getTaskDueDate(), task.getTaskId());
+        jdbcTemplate.update(sql, task.getEmployeeId() == 0 ? null : task.getEmployeeId(),
+                task.getTaskName(), task.getTaskStatus().name(), task.getPriority().name(),
+                task.getTaskDescription(), task.getTaskEstimatedHours(), task.getTaskStartDate(), task.getTaskDueDate(), task.getTaskId());
+    }
+
+    // henter alle medarbejdere til assignee-dropdown
+    public List<Employee> findAllEmployees() {
+        return jdbcTemplate.query("SELECT * FROM employee ORDER BY employee_name", new EmployeeRowMapper());
+    }
+
+    // finder medarbejder ud fra navn, ellers oprettes en ny
+    public int findOrCreateEmployee(String name) {
+        List<Integer> ids = jdbcTemplate.queryForList(
+                "SELECT employee_id FROM employee WHERE LOWER(employee_name) = LOWER(?)", Integer.class, name);
+        if (!ids.isEmpty()) {
+            return ids.get(0);
+        }
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+        jdbcTemplate.update(con -> {
+            PreparedStatement ps = con.prepareStatement(
+                    "INSERT INTO employee (employee_name) VALUES (?)", Statement.RETURN_GENERATED_KEYS);
+            ps.setString(1, name);
+            return ps;
+        }, keyHolder);
+        return keyHolder.getKey().intValue();
     }
 
     // gemmer en ny subtask under en task
