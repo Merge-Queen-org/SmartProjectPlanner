@@ -10,27 +10,20 @@
 
 <header th:replace="~{fragments :: header}"></header>
 
-<section class="hero">
+<section class="hero hero-blue">
     <div class="hero-text">
-        <p class="small">Project calculation</p>
+        <p class="small">Alpha Solutions · Project calculation</p>
 
         <h1>
-            Your projects.<br>
-            Your plan.<br>
-            Your success.
+            Plan every client project.<br>
+            Know the real time cost.
         </h1>
-        <p class="tagline">All while knowing the real time cost.</p>
 
-
-        <p>
-            Take control of every project with our smart planning tool.
-            Break projects into manageable tasks, estimate hours,
-            calculate costs, and keep everything on track.
-            Make better decisions, avoid surprises, and deliver
-            projects with confidence on time.
+        <p class="hero-lead">
+            Internal tool for project managers in Copenhagen, Oslo, New Jersey, L.A. and Dallas.
         </p>
 
-        <a th:href="@{/projects}" class="button">See all my projects</a>
+        <a th:href="@{/projects}" class="button">See all projects</a>
         <a th:href="@{/projects/create}" class="button light">+ Create project</a>
     </div>
     <img th:src="@{/images/home.png}" alt="Team planning a project" class="hero-img">
@@ -38,14 +31,14 @@
 
 <section class="steps">
     <div class="step"><span class="num">1</span>
-        <h3>Create a project</h3>
-        <p>Give it a name, a start date and a deadline.</p></div>
+        <h3>Create a client project</h3>
+        <p>Choose the office, give it a name, a start date and a deadline.</p></div>
     <div class="step"><span class="num">2</span>
         <h3>Break it down</h3>
-        <p>Add subprojects, tasks and subtasks with hours.</p></div>
+        <p>Add subprojects, tasks and subtasks with estimated hours.</p></div>
     <div class="step"><span class="num">3</span>
-        <h3>See the total</h3>
-        <p>See the total hours and how many hours are needed per day.</p></div>
+        <h3>Check the deadline</h3>
+        <p>See the total hours and how many hours per day the team needs.</p></div>
 </section>
 <footer th:replace="~{fragments :: footer}"></footer>
 

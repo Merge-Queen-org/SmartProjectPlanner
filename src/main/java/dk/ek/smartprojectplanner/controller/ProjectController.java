@@ -93,6 +93,7 @@ public class ProjectController {
                 projectService.getAllOffices()); // retrieves the offices from MySQL.
         return "createProject";
     }
+
     //Save the new project
     //@ModelAttribute receives the project information from the HTML form and maps it to a Project object.
     @PostMapping("/projects/create")
