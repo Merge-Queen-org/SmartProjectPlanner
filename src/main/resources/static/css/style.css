@@ -319,7 +319,7 @@ body {
 .task-list li {
     gap: 16px;
 }
-/* close (x) button on forms */
+
 .card:has(.close-x) {
     position: relative;
 }
@@ -336,4 +336,40 @@ body {
 
 .close-x:hover {
     color: #111827;
+}
+
+
+.hero-blue {
+    background: #1d4ed8;
+}
+
+.hero-blue .small {
+    color: #eaf1fb;
+    letter-spacing: 1px;
+}
+
+.hero-blue h1 {
+    color: white;
+}
+
+.hero-blue p {
+    color: #eaf1fb;
+}
+
+.hero-blue .button {
+    background: white;
+    color: #1d4ed8;
+}
+
+.hero-blue .button.light {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+}
+
+.hero-blue .hero-lead {
+    font-size: 20px;
+
+    line-height: 1.5;
+    max-width: 520px;
 }
