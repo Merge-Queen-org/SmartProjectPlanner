@@ -1,5 +1,8 @@
 body {
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: Arial, sans-serif;
     background: #f5f7fa;
     color: #111827;
@@ -9,6 +12,7 @@ body {
 .topbar {
     display: flex;
     align-items: center;
+    gap: 28px;
     padding: 14px 60px;
     background: white;
     border-bottom: 1px solid #e5e7eb;
@@ -106,27 +110,230 @@ body {
     border: 1px solid #e5e7eb;
     border-radius: 10px;
     padding: 32px;
+}
 
-    .num {
-        display: inline-block;
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-        background: #eaf1fb;
-        color: #1d4ed8;
-        text-align: center;
-        line-height: 36px;
-        font-size: 18px;
-    }
+.num {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #eaf1fb;
+    color: #1d4ed8;
+    text-align: center;
+    line-height: 36px;
+    font-size: 18px;
+}
 
-    .step h3 {
-        margin: 16px 0 8px;
-        font-size: 20px;
-    }
+.step h3 {
+    margin: 16px 0 8px;
+    font-size: 20px;
+}
 
-    .step p {
-        margin: 0;
-        color: #6b7280;
-        font-size: 16px;
-    }
+.step p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.card {
+    max-width: 480px;
+    margin: 60px auto;
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.card label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.card input,
+.card select,
+.card textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.card .button {
+    margin-top: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+.row {
+    display: flex;
+    gap: 16px;
+}
+
+.row div {
+    flex: 1;
+}
+
+.card select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23374151' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+    padding-right: 34px;
+    cursor: pointer;
+}
+
+.card textarea {
+    resize: vertical;
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+.card .button {
+    width: 100%;
+}
+
+/* footer */
+.footer {
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    margin-top: auto;
+}
+
+.footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+}
+
+.footer .footer-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 60px;
+    text-align: center;
+}
+
+.footer-copy {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.delete-text {
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+.delete-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.delete-buttons .button {
+    width: auto;
+    margin: 0;
+}
+
+.button.danger {
+    background: #b91c1c;
+}
+
+.inner-delete-summary-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin: 20px 0;
+}
+
+.inner-delete-summary-card div {
+    padding: 0;
+    text-align: center;
+}
+
+.inner-delete-summary-card dt {
+    color: #6b7280;
+}
+
+.inner-delete-summary-card dd {
+    margin: 7px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.delete-text strong {
+    color: #000;
+}
+
+.delete-buttons button.button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.delete-buttons .button.light {
+    border: 1px solid #d1d5db;
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.task-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.task-list a {
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.card .button {
+    display: block;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.task-list li {
+    gap: 16px;
+}
+/* close (x) button on forms */
+.card:has(.close-x) {
+    position: relative;
+}
+
+.close-x {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 28px;
+    line-height: 1;
+    color: #6b7280;
+    text-decoration: none;
+}
+
+.close-x:hover {
+    color: #111827;
 }

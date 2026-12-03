@@ -1,8 +1,10 @@
 package dk.ek.smartprojectplanner.repository;
 
+import dk.ek.smartprojectplanner.model.Office;
 import dk.ek.smartprojectplanner.model.Project;
 import dk.ek.smartprojectplanner.model.Subproject;
 import dk.ek.smartprojectplanner.model.Task;
+import dk.ek.smartprojectplanner.rowMapper.OfficeRowMapper;
 import dk.ek.smartprojectplanner.rowMapper.ProjectRowMapper;
 import dk.ek.smartprojectplanner.rowMapper.SubprojectRowMapper;
 import dk.ek.smartprojectplanner.rowMapper.TaskRowMapper;
@@ -63,7 +65,6 @@ public class ProjectRepository {
         jdbcTemplate.update(sql, projectId);
     }
 
-    // User story: Edit project
     // Find one project by ID
     public Project findProjectByProjectId(int projectId) {
 
@@ -79,28 +80,57 @@ public class ProjectRepository {
         );
         return projects.isEmpty() ? null : projects.get(0);
     }
-    // Update an existing project
+    // User story: edit project
     public void editProject(int projectId, Project project) {
 
         String sql = """
         UPDATE project
-        SET office_id = ?,
-            project_name = ?,
+        SET project_name = ?,
             project_description = ?,
-            project_start_date = ?,
             project_deadline = ?
         WHERE project_id = ?
         """;
 
         jdbcTemplate.update(
                 sql,
-                project.getOfficeId(),
                 project.getProjectName(),
                 project.getProjectDescription(),
-                project.getProjectStartDate(),
                 project.getProjectDeadline(),
                 projectId
         );
     }
+    public List<Office> findAllOffices() {
+        String sql = """
+            SELECT office_id, office_name, office_country
+            FROM office
+            ORDER BY office_name
+            """;
+
+        return jdbcTemplate.query(sql, new OfficeRowMapper());
+    }
+    //we don't include project_id because MySQL generates it automatically
+    // if the column is configured with AUTO_INCREMENT
+    public void createProject(Project project) {
+        //This inserts a new row into project table.
+        String sql = """
+            INSERT INTO project
+            (office_id, project_name, project_description, project_start_date, project_deadline)
+            VALUES (?, ?, ?, ?, ?)
+            """;
+        // weuse jdbcTemplate.update(), you execute an SQL command that changes data in your database.
+        jdbcTemplate.update(sql,
+                project.getOfficeId(),
+                project.getProjectName(),
+                project.getProjectDescription(),
+                project.getProjectStartDate(),
+                project.getProjectDeadline()
+        );
+    }
+    /*A placeholder is a question mark ? in a SQL statement.
+     It represents a value that we will insert into the SQL query
+     when it executes.
+     We use placeholders with JdbcTemplate
+     to pass values safely to our database.*/
+
 
 }

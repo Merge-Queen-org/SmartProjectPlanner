@@ -1,0 +1,90 @@
+.form-card-create-subproject {
+    max-width: 580px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 28px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.form-header p {
+    margin: 0 0 4px;
+    color: #475569;
+}
+
+.form-header h2 {
+    margin: 0;
+}
+
+.form-close {
+    font-size: 20px;
+    color: #334155;
+    text-decoration: none;
+}
+
+.form-body,
+.form-card-create-subproject > div:not(.form-header):not(.form-footer-buttons) {
+    padding: 20px 28px 0;
+}
+
+.form-card-create-subproject label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-card-create-subproject input,
+.form-card-create-subproject textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    border: 1px solid #c3d0e0;
+    border-radius: 8px;
+}
+
+.form-card-create-subproject textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.form-body p {
+    color: #b91c1c;
+}
+
+.form-footer-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 18px 28px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.form-footer-buttons a,
+.form-footer-buttons button {
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.form-footer-buttons a {
+    border: 1px solid #c3d0e0;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.form-footer-buttons button {
+    border: none;
+    background: #0044d4;
+    color: white;
+}
