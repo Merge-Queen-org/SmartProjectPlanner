@@ -55,4 +55,12 @@ public class TaskService {
     public List<Task> findTasksBySubprojectId(int subprojectId) {
         return taskRepository.findTasksBySubprojectId(subprojectId);
     }
+    // lægger de estimerede timer sammen for en liste af tasks
+    public int totalHours(List<Task> tasks) {
+        int hours = 0;
+        for (Task task : tasks) {
+            hours += task.getTaskEstimatedHours();
+        }
+        return hours;
+    }
 }

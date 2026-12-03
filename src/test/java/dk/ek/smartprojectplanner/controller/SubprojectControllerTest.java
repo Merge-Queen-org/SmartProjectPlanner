@@ -35,6 +35,7 @@ class SubprojectControllerTest {
     @MockitoBean
     private TaskService taskService;
 
+    // viser formularen til nyt delprojekt
     @Test
     void createSubprojects() throws Exception {
         when(projectService.getProjectById(2)).thenReturn(new Project());
@@ -45,6 +46,7 @@ class SubprojectControllerTest {
                 .andExpect(model().attributeExists("project"));
     }
 
+    // gemmer delprojektet og går tilbage til listen
     @Test
     void createSubproject() throws Exception {
 
@@ -58,6 +60,7 @@ class SubprojectControllerTest {
         verify(subprojectService).saveNewSubproject(eq(2), any(Subproject.class));
     }
 
+    // går til projekter hvis projektet ikke findes
     @Test
     void createSubprojects_redirectsWhenProjectNotFound() throws Exception {
     when(projectService.getProjectById(99)).thenReturn(null);
@@ -69,6 +72,7 @@ class SubprojectControllerTest {
                 .andExpect(redirectedUrl("/projects"));
     }
 
+    // viser formularen igen med fejlbesked
     @Test
     void createSubproject_exceptionHandler() throws Exception {
             doThrow(new IllegalArgumentException("Name must not be blank"))

@@ -26,6 +26,7 @@ public class SubprojectController {
         this.taskService = taskService;
     }
 
+    // Vis formularen
     @GetMapping("/projects/{projectId}/subprojects/create")
     public String createSubprojects(@PathVariable int projectId, Model model) {
         Project project = projectService.getProjectById(projectId);
@@ -34,12 +35,14 @@ public class SubprojectController {
         return "createSubproject";
     }
 
+    // Gem delprojektet
     @PostMapping("/projects/{projectId}/subprojects/create")
     public String createSubproject(@PathVariable int projectId,
                                    @RequestParam String subprojectName,
                                    @RequestParam(required = false) String subprojectDescription,
                                    Model model) {
 
+        // nyt delprojekt
         Subproject subproject = new Subproject(0, projectId, subprojectName, subprojectDescription);
         try {
             subprojectService.saveNewSubproject(projectId, subproject);
@@ -52,6 +55,7 @@ public class SubprojectController {
 
     }
 
+    // viser edit-siden med delprojektets data
     @GetMapping("/subprojects/{subprojectId}/update")
     public String showUpdateSubprojectForm(@PathVariable int subprojectId, Model model) {
         Subproject subproject = subprojectService.findSubprojectById(subprojectId);
@@ -64,10 +68,12 @@ public class SubprojectController {
     }
 
 
+    // gemmer ændringerne
     @PostMapping("/subprojects/{subprojectId}/update")
     public String updateSubproject(@PathVariable int subprojectId,
                                    @RequestParam String subprojectName,
                                    @RequestParam (required = false) String subprojectDescription) {
+        // henter det gamle delprojekt
         Subproject existingSubproject = subprojectService.findSubprojectById(subprojectId);
         if (existingSubproject == null) return "redirect:/projects";
         subprojectService.updateSubproject(subprojectId, new Subproject(subprojectId, existingSubproject.getProjectId(),
@@ -75,20 +81,25 @@ public class SubprojectController {
         return "redirect:/projects/" + existingSubproject.getProjectId() + "/subprojects/all";
     }
 
+    // viser "er du sikker?" siden
     @GetMapping("/subprojects/{subprojectId}/delete")
     public String showDeleteSubproject(@PathVariable int subprojectId, Model model) {
         Subproject subproject = subprojectService.findSubprojectById(subprojectId);
         if (subproject == null) return "redirect:/projects";
+
         Project project = projectService.getProjectById(subproject.getProjectId());
         if (project == null) return "redirect:/projects";
         model.addAttribute("project", project);
         model.addAttribute("subproject", subproject);
+
+        // henter alle tasks for et subprojekt
         List<Task> tasks = taskService.findTasksBySubprojectId(subprojectId);
         model.addAttribute("taskCount", tasks.size());
-        model.addAttribute("totalHours", tasks.stream().mapToInt(Task::getTaskEstimatedHours).sum());
+        model.addAttribute("totalHours", taskService.totalHours(tasks));
         return "deleteSubproject";
     }
 
+    // sletter delprojektet
     @PostMapping("/subprojects/{subprojectId}/delete")
     public String deleteSubproject(@PathVariable int subprojectId) {
         Subproject subproject = subprojectService.findSubprojectById(subprojectId);

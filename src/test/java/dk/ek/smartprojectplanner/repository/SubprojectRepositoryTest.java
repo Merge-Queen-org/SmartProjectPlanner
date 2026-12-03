@@ -20,6 +20,7 @@ public class SubprojectRepositoryTest {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    // tjekker at to nye delprojekter bliver gemt
     @Test
     void saveNewSubproject_addSubproject(){
         Subproject subproject = new Subproject(0,1,"Backend", "API");

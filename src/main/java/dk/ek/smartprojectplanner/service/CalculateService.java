@@ -10,8 +10,10 @@ import java.util.List;
 @Service
 public class CalculateService {
 
+    // højeste antal timer pr. arbejdsdag før projektet er i risiko
     private static final double MAX_HOURS_PER_DAY = 7.4;
 
+    // tæller arbejdsdage (man-fre) fra i dag til deadline
     //Today count the deadline isn't
     public int workingDaysUntilDeadline(LocalDate today, LocalDate projectDeadline){
         int count = 0;
@@ -27,6 +29,7 @@ public class CalculateService {
         return count;
     }
 
+    // regner ud hvor mange timer der skal bruges pr. arbejdsdag
     public double hoursPerWorkingDay(double hoursLeft, int workingDays){
     if ( workingDays == 0){
         return hoursLeft;
@@ -34,6 +37,7 @@ public class CalculateService {
         return hoursLeft/workingDays;
     }
 
+    // tjekker om der skal bruges for mange timer pr. dag
     public boolean isAtRisk(double hoursPerWorkingDay){
             if ( hoursPerWorkingDay > MAX_HOURS_PER_DAY) {
                 return true;
@@ -42,6 +46,7 @@ public class CalculateService {
             }
     }
 
+    // lægger timer sammen for tasks der ikke er færdige eller aflyst
     public int hoursLeft(List<Task> tasks) {
         int hours = 0;
         for (Task task : tasks) {

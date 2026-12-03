@@ -24,6 +24,7 @@ public class SubprojectServiceTest {
     @InjectMocks
     private SubprojectService subprojectService;
 
+    // sætter projekt id og gemmer delprojektet
     @Test
     void saveNewSubproject_setsProjectIdAndSavesSubproject() {
         Subproject subproject = new Subproject(1, 2, "Design", "Prototyping");
@@ -34,6 +35,7 @@ public class SubprojectServiceTest {
         verify(subprojectRepository).saveNewSubproject(subproject);
     }
 
+    // henter alle delprojekter for et projekt
     @Test
     void getSubprojects_returnSubproject() {
         Subproject subproject = new Subproject(1, 2, "Design", "Prototyping");
@@ -46,6 +48,7 @@ public class SubprojectServiceTest {
         verify(projectService).getSubProjectsByProjectId(2);
     }
 
+    // tom liste hvis der ingen delprojekter er
     @Test
     void getSubproject_returnEmptySubproject() {
         List<Subproject> subprojects = List.of();
@@ -57,6 +60,7 @@ public class SubprojectServiceTest {
         verify(projectService).getSubProjectsByProjectId(2);
     }
 
+    // fejl hvis navnet er tomt
     @Test
     void saveNewSubproject_throwsWhenNameIsBlank() {
         Subproject subproject = new Subproject(1, 2, "  ", "Prototyping");
@@ -68,6 +72,7 @@ public class SubprojectServiceTest {
         verify(subprojectRepository, never()).saveNewSubproject(any());
     }
 
+    // fejl hvis navnet er null
     @Test
     void saveNewSubproject_throwsWhenNameIsNull() {
         Subproject subproject = new Subproject(1, 2, null, "Prototyping");
@@ -79,9 +84,10 @@ public class SubprojectServiceTest {
         verify(subprojectRepository, never()).saveNewSubproject(any());
     }
 
+    // fejl hvis navnet er over 100 tegn
     @Test
     void saveNewSubproject_throwsWhenNameLengthMoreThan100() {
-        Subproject subproject = new Subproject(1, 2, "Development and Implementation of Innovative Digital Technologies to Improve Operational Efficiency and Sustainable Business Growthhfjfkfifuykf",
+        Subproject subproject = new Subproject(1, 2, "a".repeat(150),
                 "Prototyping");
 
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
@@ -91,6 +97,7 @@ public class SubprojectServiceTest {
         verify(subprojectRepository, never()).saveNewSubproject(any());
     }
 
+    // tom beskrivelse er okay
     @Test
     void saveNewSubproject_allowsEmptyDescription() {
         Subproject subproject = new Subproject(1, 2, "Development", "");
@@ -100,6 +107,7 @@ public class SubprojectServiceTest {
         verify(subprojectRepository).saveNewSubproject(subproject);
     }
 
+    // fejl hvis beskrivelsen er over 1000 tegn
     @Test
     void saveNewSubproject_subProjectDesMoreThan1000(){
         Subproject subproject = new Subproject(1, 2, "Development","a".repeat(1050));
