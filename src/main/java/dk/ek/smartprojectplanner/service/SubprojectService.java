@@ -19,16 +19,19 @@ public class SubprojectService {
         this.projectService = projectService;
     }
 
+    // henter alle delprojekter for et projekt
     public List<Subproject> getSubprojects (int projectId){
         return projectService.getSubProjectsByProjectId(projectId);
     }
 
+    // gemmer et nyt delprojekt
     public void saveNewSubproject(int projectId, Subproject subproject){
         validateSubproject(subproject);
         subproject.setProjectId(projectId);
         subprojectRepository.saveNewSubproject(subproject);
     }
 
+    // tjekker navn og beskrivelse
     private void validateSubproject(Subproject subproject){
         if (subproject.getSubprojectName() == null || subproject.getSubprojectName().isBlank()){
             throw  new IllegalArgumentException("Name must not be blank");
@@ -41,6 +44,7 @@ public class SubprojectService {
         }
     }
 
+    // henter et delprojekt ud fra id
     public Subproject findSubprojectById (int subprojectId){
         return subprojectRepository.findSubprojectById(subprojectId);
     }
@@ -51,6 +55,7 @@ public class SubprojectService {
         return subprojectRepository.deleteSubproject(subprojectId);
     }
 
+    // gemmer ændringerne
     public boolean updateSubproject(int subprojectId, Subproject subproject ){
         return subprojectRepository.updateSubproject(subprojectId, subproject);
     }

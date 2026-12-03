@@ -16,10 +16,12 @@ import java.util.List;
 public class ProjectService {
     private final ProjectRepository projectRepository;
     private final CalculateService calculateService;
+    private final TaskService taskService;
 
-    public ProjectService(ProjectRepository projectRepository, CalculateService calculateService) {
+    public ProjectService(ProjectRepository projectRepository, CalculateService calculateService, TaskService taskService) {
         this.projectRepository = projectRepository;
         this.calculateService = calculateService;
+        this.taskService = taskService;
     }
 
     public List<Subproject> getSubProjectsByProjectId(int projectId) {
@@ -54,18 +56,11 @@ public class ProjectService {
         }
         return summaries;
     }
-    public int totalHours(List<Task> tasks) {
-        int hours = 0;
-        for (Task task : tasks) {
-            hours += task.getTaskEstimatedHours();
-        }
-        return hours;
-    }
 
     private ProjectSummary createSummery(Project project) {
         List<Task> tasks = projectRepository.findTasksByProjectId(project.getProjectId());
 
-        double totalHours = totalHours(tasks);
+        double totalHours = taskService.totalHours(tasks);
         double remainingHours = calculateService.hoursLeft(tasks);
         int workingDays = calculateService.workingDaysUntilDeadline(LocalDate.now(), project.getProjectDeadline());
         double hoursPerDay = calculateService.hoursPerWorkingDay(remainingHours, workingDays);
