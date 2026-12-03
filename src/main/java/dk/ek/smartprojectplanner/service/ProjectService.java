@@ -44,6 +44,11 @@ public class ProjectService {
         projectRepository.editProject(projectId, project);
     }
 
+    public List<Task> findTasksByProjectId(int projectId){
+        return projectRepository.findTasksByProjectId(projectId);
+    }
+
+    // henter alle projekter med timer, arbejdsdage og risiko
     public List<ProjectSummary> getAllProjectSummaries() {
         List<ProjectSummary> summaries = new ArrayList<>();
 
@@ -53,6 +58,7 @@ public class ProjectService {
         return summaries;
     }
 
+    // laver et overblik for ét projekt
     private ProjectSummary createSummery(Project project) {
         List<Task> tasks = projectRepository.findTasksByProjectId(project.getProjectId());
 
