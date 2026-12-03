@@ -2,10 +2,12 @@ package dk.ek.smartprojectplanner.repository;
 
 import dk.ek.smartprojectplanner.model.Office;
 import dk.ek.smartprojectplanner.model.Project;
-import dk.ek.smartprojectplanner.model.ProjectSummary;
 import dk.ek.smartprojectplanner.model.Subproject;
+import dk.ek.smartprojectplanner.model.Task;
 import dk.ek.smartprojectplanner.rowMapper.OfficeRowMapper;
+import dk.ek.smartprojectplanner.rowMapper.ProjectRowMapper;
 import dk.ek.smartprojectplanner.rowMapper.SubprojectRowMapper;
+import dk.ek.smartprojectplanner.rowMapper.TaskRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -24,74 +26,28 @@ public class ProjectRepository {
     public List<Project> findAllProjects() {
 
         String sql = """
-        SELECT
-            project_id,
-            project_name,
-            project_description,
-            project_start_date,
-            project_deadline
+        SELECT *
         FROM project
         ORDER BY project_id
         """;
 
-        return jdbcTemplate.query(sql, (rs, rowNum) ->
-                new Project(
-                        rs.getInt("project_id"),
-                        0,
-                        rs.getString("project_name"),
-                        rs.getString("project_description"),
-                        rs.getDate("project_start_date").toLocalDate(),
-                        rs.getDate("project_deadline").toLocalDate()
-                )
+        return jdbcTemplate.query(sql, new ProjectRowMapper()
         );
     }
-
-    public List<ProjectSummary> findAllProjectSummaries() {
-
+    public List<Task> findTasksByProjectId(int projectId){
         String sql = """
-        SELECT
-            p.project_id,
-            p.office_id,
-            p.project_name,
-            p.project_description,
-            p.project_start_date,
-            p.project_deadline,
-            COALESCE(SUM(t.task_estimated_hours), 0) AS total_hours,
-            COUNT(t.task_id) AS task_count
-        FROM project p
-        LEFT JOIN subproject sp
-            ON p.project_id = sp.project_id
-        LEFT JOIN task t
-            ON sp.subproject_id = t.subproject_id
-        GROUP BY
-            p.project_id,
-            p.office_id,
-            p.project_name,
-            p.project_description,
-            p.project_start_date,
-            p.project_deadline
-        ORDER BY p.project_id
+        SELECT t.*
+        FROM task t
+        JOIN subproject s ON t.subproject_id = s.subproject_id
+        WHERE s.project_id = ?
         """;
 
-        return jdbcTemplate.query(sql, (rs, rowNum) -> {
-
-            Project project = new Project(
-                    rs.getInt("project_id"),
-                    rs.getInt("office_id"),
-                    rs.getString("project_name"),
-                    rs.getString("project_description"),
-                    rs.getDate("project_start_date").toLocalDate(),
-                    rs.getDate("project_deadline").toLocalDate()
-            );
-
-            return new ProjectSummary(
-                    project,
-                    rs.getDouble("total_hours"),
-                    rs.getInt("task_count")
-            );
-        });
+        return jdbcTemplate.query(
+                sql,
+                new TaskRowMapper(),
+                projectId
+        );
     }
-
 
     // User story: See all subprojects
     public List<Subproject> findSubprojectsByProjectId(int projectId) {
@@ -110,7 +66,7 @@ public class ProjectRepository {
     }
 
     // Find one project by ID
-    public Project findProjectsByProjectId(int projectId) {
+    public Project findProjectByProjectId(int projectId) {
 
         String sql = """
         SELECT *
@@ -118,18 +74,10 @@ public class ProjectRepository {
         WHERE project_id = ?
         """;
 
-        List<Project> projects = jdbcTemplate.query(sql, (rs, rowNum) ->
-                        new Project(
-                                rs.getInt("project_id"),
-                                rs.getInt("office_id"),
-                                rs.getString("project_name"),
-                                rs.getString("project_description"),
-                                rs.getDate("project_start_date").toLocalDate(),
-                                rs.getDate("project_deadline").toLocalDate()
-                        ),
+        List<Project> projects = jdbcTemplate.query(sql,
+                new ProjectRowMapper(),
                 projectId
         );
-
         return projects.isEmpty() ? null : projects.get(0);
     }
     // User story: edit project
