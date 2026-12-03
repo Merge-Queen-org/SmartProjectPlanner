@@ -8,7 +8,7 @@ public class ProjectSummary {
     private int taskCount;
     private int workingDaysUntilDeadline;
     private double hoursPerWorkingDay;
-    private String risk;
+    private ProjectRisk risk;
 
     public ProjectSummary(Project project,
                           double totalHours,
@@ -16,7 +16,7 @@ public class ProjectSummary {
                           int taskCount,
                           int workingDaysUntilDeadline,
                           double hoursPerWorkingDay,
-                          String risk) {
+                          ProjectRisk risk) {
         this.project = project;
         this.totalHours = totalHours;
         this.remainingHours = remainingHours;
@@ -50,7 +50,7 @@ public class ProjectSummary {
         return hoursPerWorkingDay;
     }
 
-    public String getRisk() {
+    public ProjectRisk getRisk() {
         return risk;
     }
 }
