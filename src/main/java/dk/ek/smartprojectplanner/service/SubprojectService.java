@@ -48,8 +48,8 @@ public class SubprojectService {
     public Subproject findSubprojectById (int subprojectId){
         return subprojectRepository.findSubprojectById(subprojectId);
     }
-    //// Deletes one subproject by its id.
-    ////Returns true if a row was deleted, false if the id was not found.
+    // Deletes one subproject by its id.
+    //Returns true if a row was deleted, false if the id was not found.
     @Transactional
     public boolean deleteSubproject(int subprojectId){
         return subprojectRepository.deleteSubproject(subprojectId);
