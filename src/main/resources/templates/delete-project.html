@@ -18,10 +18,9 @@
   <p class="delete-text">If you're sure, you can continue below.</p>
 
   <div class="delete-buttons">
-    <!-- tilbage uden at slette -->
+   
     <a th:href="@{/projects}" class="button light">Cancel</a>
 
-    <!-- sletter projektet -->
     <form th:action="@{/projects/{id}/delete(id=${project.projectId})}" method="post">
       <button class="button danger">Delete project</button>
     </form>
