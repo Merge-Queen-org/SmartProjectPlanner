@@ -1,18 +1,27 @@
 package dk.ek.smartprojectplanner.controller;
 
 import dk.ek.smartprojectplanner.model.Project;
+import dk.ek.smartprojectplanner.model.Task;
 import dk.ek.smartprojectplanner.service.ProjectService;
+import dk.ek.smartprojectplanner.service.SubprojectService;
+import dk.ek.smartprojectplanner.service.TaskService;
 import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Controller
 public class ProjectController {
 
     private final ProjectService projectService;
+    private final TaskService taskService;
+    private final SubprojectService subprojectService;
 
-    public ProjectController(ProjectService projectService) { // constructor injection
+    public ProjectController(ProjectService projectService, TaskService taskService, SubprojectService subprojectService) { // constructor injection
         this.projectService = projectService;
+        this.taskService = taskService;
+        this.subprojectService = subprojectService;
     }
 
     @GetMapping("/")
@@ -31,9 +40,9 @@ public class ProjectController {
         return "projects";
     }
 
-    @GetMapping("/overview")
+    @GetMapping("/dashboard")
     public String showOverview() {
-        return "overview";
+        return "dashboard";
     }
 
     // See all subprojects (Jenny's page)
@@ -43,11 +52,11 @@ public class ProjectController {
         if (project == null) return "redirect:/projects";
 
         model.addAttribute("subprojects", projectService.getSubProjectsByProjectId(projectId));
-
         model.addAttribute("projectId", projectId);
         model.addAttribute("project", project);
-        model.addAttribute("taskCount", 3);
-        model.addAttribute("totalHours", 5);
+        List<Task> tasks = projectService.findTasksByProjectId(projectId);
+        model.addAttribute("taskCount", tasks.size() );
+        model.addAttribute("totalHours", taskService.totalHours(tasks));
 
         return "seeAllSubprojects";
     }

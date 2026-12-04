@@ -1,10 +1,6 @@
 package dk.ek.smartprojectplanner.service;
 
-import dk.ek.smartprojectplanner.model.Office;
-import dk.ek.smartprojectplanner.model.Project;
-import dk.ek.smartprojectplanner.model.ProjectSummary;
-import dk.ek.smartprojectplanner.model.Subproject;
-import dk.ek.smartprojectplanner.model.Task;
+import dk.ek.smartprojectplanner.model.*;
 import dk.ek.smartprojectplanner.repository.ProjectRepository;
 import org.springframework.stereotype.Service;
 
@@ -48,6 +44,11 @@ public class ProjectService {
         projectRepository.editProject(projectId, project);
     }
 
+    public List<Task> findTasksByProjectId(int projectId){
+        return projectRepository.findTasksByProjectId(projectId);
+    }
+
+    // henter alle projekter med timer, arbejdsdage og risiko
     public List<ProjectSummary> getAllProjectSummaries() {
         List<ProjectSummary> summaries = new ArrayList<>();
 
@@ -57,6 +58,7 @@ public class ProjectService {
         return summaries;
     }
 
+    // laver et overblik for ét projekt
     private ProjectSummary createSummery(Project project) {
         List<Task> tasks = projectRepository.findTasksByProjectId(project.getProjectId());
 
@@ -64,7 +66,7 @@ public class ProjectService {
         double remainingHours = calculateService.hoursLeft(tasks);
         int workingDays = calculateService.workingDaysUntilDeadline(LocalDate.now(), project.getProjectDeadline());
         double hoursPerDay = calculateService.hoursPerWorkingDay(remainingHours, workingDays);
-        String risk = calculateService.isAtRisk(hoursPerDay) ? "AT RISK" : "OK";
+        ProjectRisk risk = calculateService.isAtRisk(hoursPerDay) ? ProjectRisk.AT_RISK : ProjectRisk.ON_TRACK;
 
         return new ProjectSummary(project, totalHours, remainingHours, tasks.size(),
                 workingDays, hoursPerDay, risk);

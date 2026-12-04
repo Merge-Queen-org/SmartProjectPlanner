@@ -65,6 +65,7 @@ public class TaskController {
         Task task = taskService.findTaskById(taskId);
         List<Employee> employees = taskService.findAllEmployees();
         model.addAttribute("task", task);
+
         model.addAttribute("employees", employees);
         model.addAttribute("assigneeName", employees.stream()
                 .filter(e -> e.getEmployeeId() == task.getEmployeeId())
