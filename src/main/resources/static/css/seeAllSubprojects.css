@@ -50,18 +50,18 @@
     font-weight: bold;
 }
 
+/* Space between project description and project statistics */
 .project-description {
-    margin: 0;
-    font-size: 15px;
-    color: #52606D;
+    margin-bottom: 25px;
+    line-height: 1.5;
 }
 
+/* Position the statistics below the description */
 .project-stats {
+    margin-top: 0;
+    margin-bottom: 40px;
     display: flex;
-    align-items: flex-end;
-    gap: 28px;
-    margin: 0 0 4px auto;
-    padding: 0;
+    gap: 30px;
 }
 
 /* Stats under the project description */
@@ -239,8 +239,15 @@
 /* Buttons */
 /* Add task and See Tasks */
 .project-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
     padding: 17px;
 }
+
+
 
 /* Add task, See Tasks and Back */
 .project-actions form button.btn,

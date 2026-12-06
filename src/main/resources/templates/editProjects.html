@@ -9,59 +9,89 @@
   <title>Edit Project - Smart Project Planner</title>
 
   <link rel="stylesheet" th:href="@{/css/style.css}">
-  <link rel="stylesheet" th:href="@{/css/editProject.css}">
-</head>
+  <link rel="stylesheet" th:href="@{/css/edit.css}">
 
 <body>
 
-<header class="topbar">
-
-  <a href="/" class="logo">
-    <span class="dot">☰</span>
-    Smart Project Planner
-  </a>
-
-  <a href="/projects">Projects</a>
-  <a href="/">Home</a>
-
-</header>
+<!-- Navigation -->
+<div th:replace="~{fragments :: header}"></div>
 
 <main class="edit-container">
 
+  <!-- Form header -->
   <div class="edit-header">
-    <h1>Edit Project</h1>
-    <p>Update your project information below.</p>
+
+    <div>
+      <p th:text="${project.projectName}">Website redesign</p>
+      <h1>Edit Project</h1>
+    </div>
+
+    <a th:href="@{/projects}" class="close-x">&times;</a>
+
   </div>
 
+  <!-- Form card -->
   <section class="edit-card">
 
     <form th:action="@{/projects/edit/{id}(id=${project.projectId})}"
           th:object="${project}"
           method="post">
 
+      <!-- Project name -->
       <div class="form-group">
-        <label for="projectName">Project name</label>
+        <label for="projectName">Project Name</label>
+
         <input type="text"
                id="projectName"
                th:field="*{projectName}"
                required>
       </div>
 
+      <!-- Project description -->
       <div class="form-group">
-        <label for="projectDescription">Description</label>
+        <label for="projectDescription">Project Description</label>
+
         <textarea id="projectDescription"
                   th:field="*{projectDescription}"
                   rows="4"></textarea>
       </div>
 
+
+      <!-- Office -->
+      <div class="form-group">
+        <label for="officeId">Office</label>
+
+        <select id="officeId" th:field="*{officeId}" required>
+
+          <option th:each="office : ${offices}"
+                  th:value="${office.officeId}"
+                  th:text="${office.officeName}">
+          </option>
+
+        </select>
+      </div>
+
+      <!-- Project Start Date -->
+      <div class="form-group">
+        <label for="projectStartDate">Project Start Date</label>
+
+        <input type="date"
+               id="projectStartDate"
+               th:field="*{projectStartDate}"
+               required>
+      </div>
+
+      <!-- Deadline -->
       <div class="form-group">
         <label for="projectDeadline">Deadline</label>
+
         <input type="date"
                id="projectDeadline"
                th:field="*{projectDeadline}"
                required>
       </div>
 
+      <!-- Buttons -->
       <div class="form-actions">
 
         <a th:href="@{/projects}" class="cancel-button">
@@ -79,6 +109,9 @@
   </section>
 
 </main>
+
+<!-- Footer -->
+<div th:replace="~{fragments :: footer}"></div>
 
 </body>
 </html>

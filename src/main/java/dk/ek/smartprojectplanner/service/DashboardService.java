@@ -8,15 +8,25 @@ import java.util.List;
 @Service
 public class DashboardService {
 
-    public double totalEstimatedHours (List<ProjectSummary>summaries){
+    // Calculate total estimated hours across all projects
+    public double totalEstimatedHours(List<ProjectSummary> summaries) {
 
+        double total = 0;
 
-        return 0;
+        for (ProjectSummary summary : summaries) {
+            total += summary.getTotalHours();
+        }
+
+        return total;
     }
 
     public double totalHoursPerWorkingDay(List<ProjectSummary> summaries){
+        double total = 0;
+        for (ProjectSummary summary : summaries) {
+            total += summary.getHoursPerWorkingDay();
+        }
 
-        return 0;
+        return total;
     }
 
     public int projectAtRisk (List<ProjectSummary> summaries){

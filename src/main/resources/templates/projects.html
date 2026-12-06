@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My Projects - Smart Project Planner</title>
+    <title>All Projects - Smart Project Planner</title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/showAllProjects.css}">
@@ -14,23 +14,8 @@
 
 <body>
 
-<!-- Navigation -->
-<header class="site-header">
-    <div class="container">
-
-        <a href="/" class="logo">
-            <span class="dot">S</span>
-            Smart Project Planner
-        </a>
-
-        <nav class="main-nav">
-            <a href="/projects" class="active">Projects</a>
-            <a href="/">Home</a>
-        </nav>
-
-    </div>
-</header>
-
+<!-- Header -->
+<div th:replace="~{fragments :: header}"></div>
 
 <!-- Main content -->
 <main>
@@ -40,7 +25,7 @@
         <div class="page-header">
 
             <div>
-                <h1>My projects</h1>
+                <h1>All projects</h1>
 
                 <p class="page-subtitle">
                     Alpha Solutions -
@@ -76,6 +61,14 @@
                             New responsive website for Alpha Solutions.
                         </p>
 
+                        <div class="office-chip">
+                              <span th:text="${projectSummary.project.officeName}">
+                                  Copenhagen
+                              </span>
+                        </div>
+
+
+
                     </div>
 
                 </div>
@@ -108,17 +101,30 @@
                 </dl>
 
 
-                <!-- Edit and Delete buttons -->
+                <!-- Subproject, Edit and Delete buttons -->
                 <div class="project-card-actions">
+
+                    <form th:action="@{/projects/{projectId}/subprojects/all(projectId=${projectSummary.project.projectId})}"
+                          method="get">
+
+                        <button type="submit" class="btn btn-secondary">
+                            See all subprojects
+                        </button>
+
+                    </form>
 
                     <form th:action="@{/projects/edit/{id}(id=${projectSummary.project.projectId})}"
                           method="get">
                         <button type="submit" class="btn btn-secondary">Edit</button>
                     </form>
 
-                    <form th:action="@{/projects/{id}/delete(id=${projectSummary.project.projectId})}"
-                          method="post">
-                        <button type="submit" class="btn btn-danger">Delete</button>
+                    <form th:action="@{/projects/{projectId}/delete(projectId=${projectSummary.project.projectId})}"
+                          method="get">
+
+                        <button type="submit" class="btn btn-danger">
+                            Delete
+                        </button>
+
                     </form>
 
                 </div>
@@ -137,8 +143,19 @@
 
         </div>
 
+        <!-- Back button -->
+        <div class="back-actions">
+            <form th:action="@{/}" method="get">
+                <button type="submit" class="btn btn-secondary"> Back </button>
+            </form>
+        </div>
+
+
     </div>
 </main>
+<!-- Footer -->
+<div th:replace="~{fragments :: footer}"></div>
+
 
 </body>
 </html>

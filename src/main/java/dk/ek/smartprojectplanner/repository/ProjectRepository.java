@@ -24,15 +24,14 @@ public class ProjectRepository {
 
     // User story 2: See all projects
     public List<Project> findAllProjects() {
-
         String sql = """
-        SELECT *
-        FROM project
-        ORDER BY project_id
+        SELECT p.*, o.office_name
+        FROM project p
+        JOIN office o ON p.office_id = o.office_id
+        ORDER BY p.project_id
         """;
 
-        return jdbcTemplate.query(sql, new ProjectRowMapper()
-        );
+        return jdbcTemplate.query(sql, new ProjectRowMapper());
     }
     public List<Task> findTasksByProjectId(int projectId){
         String sql = """
@@ -68,10 +67,11 @@ public class ProjectRepository {
     // Find one project by ID
     public Project findProjectByProjectId(int projectId) {
 
-        String sql = """
-        SELECT *
-        FROM project
-        WHERE project_id = ?
+        String sql ="""
+        SELECT p.*, o.office_name
+        FROM project p
+        JOIN office o ON p.office_id = o.office_id
+        WHERE p.project_id = ?
         """;
 
         List<Project> projects = jdbcTemplate.query(sql,
@@ -87,6 +87,8 @@ public class ProjectRepository {
         UPDATE project
         SET project_name = ?,
             project_description = ?,
+            office_id = ?,
+            project_start_date = ?,
             project_deadline = ?
         WHERE project_id = ?
         """;
@@ -95,6 +97,8 @@ public class ProjectRepository {
                 sql,
                 project.getProjectName(),
                 project.getProjectDescription(),
+                project.getOfficeId(),
+                project.getProjectStartDate(),
                 project.getProjectDeadline(),
                 projectId
         );

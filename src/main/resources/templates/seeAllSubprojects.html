@@ -116,13 +116,28 @@
 
             <!-- Subproject actions -->
             <div class="project-actions">
-                <form th:action="@{/subprojects/{id}/tasks/create(id=${subproject.subprojectId})}" method="get">
-                    <button type="submit" class="btn">+ Add task</button>
-                </form>
-                <form th:action="@{/subprojects/{id}/tasks(id=${subproject.subprojectId})}" method="get">
-                    <button type="submit" class="btn">See Tasks</button>
+
+                <!-- Add task -->
+                <form th:action="@{/subprojects/{id}/tasks/create(id=${subproject.subprojectId})}"
+                      method="get">
+
+                    <button type="submit" class="btn btn-secondary">
+                        + Add task
+                    </button>
+
                 </form>
 
+                <!-- See tasks -->
+                <form th:action="@{/subprojects/{id}/tasks(id=${subproject.subprojectId})}"
+                      method="get">
+
+                    <button type="submit" class="btn btn-secondary">
+                        See Tasks
+                    </button>
+
+                </form>
+
+            </div>
             </div>
 
         </div>
