@@ -1,181 +1,256 @@
 
-/* General page */
+/* =========================================
+   GENERAL PAGE
+========================================= */
+
 body {
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background-color: #f5f7fb;
     color: #172b38;
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Navigation */
-.topbar {
-    height: 75px;
-    background-color: white;
-    display: flex;
-    align-items: center;
-    padding: 0 max(calc((100% - 1180px) / 2), 30px);
-    gap: 30px;
-    border-bottom: 1px solid #e5eaf0;
-}
 
-.topbar a {
-    text-decoration: none;
-    color: #53616d;
-    font-size: 14px;
-    font-weight: 600;
-}
+/* =========================================
+   MAIN CONTAINER
+========================================= */
 
-.topbar a.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-right: auto;
-    color: #172b38;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.dot {
-    width: 36px;
-    height: 36px;
-    background-color: #2455d6;
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Main container */
 .edit-container {
-    max-width: 650px;
-    margin: 50px auto;
-    padding: 0 25px;
+    width: 90%;
+    max-width: 884px;
+    margin: 60px auto;
+    padding: 0;
 }
 
-/* Heading */
+
+/* =========================================
+   FORM HEADER
+========================================= */
+
 .edit-header {
-    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: white;
+    padding: 28px 42px;
+    border-bottom: 1px solid #dce1e8;
+    border-radius: 20px 20px 0 0;
 }
 
 .edit-header h1 {
-    font-size: 32px;
-    margin: 0 0 8px;
-}
-
-.edit-header p {
-    color: #687783;
-    font-size: 15px;
+    font-size: 38px;
+    font-weight: 700;
+    color: #111827;
     margin: 0;
 }
 
-/* Form card */
-.edit-card {
-    background-color: white;
-    padding: 32px;
-    border: 1px solid #edf0f5;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(20, 40, 60, 0.04);
+.edit-header p {
+    color: #526078;
+    font-size: 23px;
+    margin: 0 0 5px;
 }
 
-/* Form fields */
+
+/* Close button */
+
+.close-x {
+    font-size: 36px;
+    line-height: 1;
+    color: #334155;
+    text-decoration: none;
+    font-weight: 300;
+    margin-left: 20px;
+}
+
+.close-x:hover {
+    color: #2455d6;
+}
+
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.edit-card {
+    background-color: white;
+    padding: 32px 42px;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
 .form-group {
     display: flex;
     flex-direction: column;
-    margin-bottom: 22px;
+    margin-bottom: 27px;
 }
 
 .form-group label {
-    font-size: 14px;
-    font-weight: 600;
-    color: #263b4a;
-    margin-bottom: 8px;
+    font-size: 23px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 12px;
 }
 
-/* Inputs and textarea */
+
+/* Inputs, textarea and dropdown */
+
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
     width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #dce3eb;
-    border-radius: 8px;
+    padding: 16px 20px;
+    border: 1.5px solid #bfd0e5;
+    border-radius: 12px;
     font-family: inherit;
-    font-size: 14px;
-    color: #172b38;
+    font-size: 20px;
+    color: #111827;
     background-color: white;
     box-sizing: border-box;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
-    border-color: #2455d6;
-    box-shadow: 0 0 0 3px rgba(36, 85, 214, 0.1);
+.form-group input,
+.form-group select {
+    height: 66px;
 }
 
 .form-group textarea {
     resize: vertical;
-    min-height: 110px;
+    min-height: 180px;
 }
 
-/* Buttons */
+
+/* Input focus */
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #2455d6;
+    box-shadow: 0 0 0 3px rgba(36, 85, 214, 0.1);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
 .form-actions {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 12px;
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid #edf0f5;
+    gap: 18px;
+    margin: 0 -42px -32px;
+    padding: 28px 42px;
+    border-top: 1px solid #dce1e8;
 }
+
+
+/* Shared button styling */
 
 .cancel-button,
 .save-button {
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
+    padding: 18px 30px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 700;
     cursor: pointer;
     text-decoration: none;
     font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Cancel */
+
+/* Cancel button */
+
 .cancel-button {
     background-color: white;
-    color: #53616d;
-    border: 1px solid #dce3eb;
+    color: #111827;
+    border: 1.5px solid #bfd0e5;
 }
 
 .cancel-button:hover {
-    background-color: #f5f7fa;
+    background-color: #f1f5f9;
 }
 
-/* Save */
+
+/* Save button */
+
 .save-button {
-    background-color: #2455d6;
+    background-color: #0645d8;
     color: white;
-    border: 1px solid #2455d6;
+    border: none;
 }
 
 .save-button:hover {
     background-color: #1945bd;
 }
 
-/* Mobile */
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
 @media (max-width: 650px) {
-    .topbar {
-        padding: 0 18px;
-        gap: 15px;
-    }
 
     .edit-container {
+        width: 94%;
         margin: 30px auto;
-        padding: 0 18px;
+    }
+
+    .edit-header {
+        padding: 24px;
+    }
+
+    .edit-header h1 {
+        font-size: 28px;
+    }
+
+    .edit-header p {
+        font-size: 18px;
+    }
+
+    .close-x {
+        font-size: 30px;
     }
 
     .edit-card {
-        padding: 22px;
+        padding: 24px;
+    }
+
+    .form-group label {
+        font-size: 18px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        font-size: 16px;
+    }
+
+    .form-actions {
+        margin: 0 -24px -24px;
+        padding: 22px 24px;
+        gap: 10px;
+    }
+
+    .cancel-button,
+    .save-button {
+        padding: 14px 18px;
+        font-size: 15px;
     }
 }

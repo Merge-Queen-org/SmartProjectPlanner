@@ -6,6 +6,7 @@ public class Project {
 
     private int projectId;
     private int officeId;
+    private String officeName;
     private String projectName;
     private String projectDescription;
     private LocalDate projectStartDate;
@@ -16,10 +17,11 @@ public class Project {
     public Project() {
     }
 
-    public Project(int projectId, int officeId, String projectName,
+    public Project(int projectId, int officeId, String officeName, String projectName,
                    String projectDescription, LocalDate projectStartDate, LocalDate projectDeadline){
         this.projectId = projectId;
         this.officeId = officeId;
+        this.officeName = officeName;
         this.projectName = projectName;
         this.projectDescription = projectDescription;
         this.projectStartDate = projectStartDate;
@@ -72,5 +74,13 @@ public class Project {
 
     public void setProjectDescription(String projectDescription) {
         this.projectDescription = projectDescription;
+    }
+
+    public String getOfficeName() {
+        return officeName;
+    }
+
+    public void setOfficeName(String officeName) {
+        this.officeName = officeName;
     }
 }

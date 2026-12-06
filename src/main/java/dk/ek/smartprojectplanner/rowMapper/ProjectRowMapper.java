@@ -14,6 +14,7 @@ import java.sql.SQLException;
             return new Project(
                     rs.getInt("project_id"),
                     rs.getInt("office_id"),
+                    rs.getString("office_name"),
                     rs.getString("project_name"),
                     rs.getString("project_description"),
                     rs.getDate("project_start_date").toLocalDate(),

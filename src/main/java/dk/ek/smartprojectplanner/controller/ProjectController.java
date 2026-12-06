@@ -76,13 +76,22 @@ public class ProjectController {
     }
 
     // User story: Edit project
+
     @GetMapping("/projects/edit/{id}")
     public String showEditForm(@PathVariable int id, Model model) {
+
         Project project = projectService.getProjectById(id);
-        if (project == null) return "redirect:/projects";
+
+        if (project == null) {
+            return "redirect:/projects";
+        }
+
         model.addAttribute("project", project);
+        model.addAttribute("offices", projectService.getAllOffices());
+
         return "editProjects";
     }
+
 
     //Save edited project
     @PostMapping("/projects/edit/{id}")
