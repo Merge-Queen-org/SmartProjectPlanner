@@ -356,3 +356,7 @@ main {
         grid-template-columns: 1fr;
     }
 }
+    .project-card-actions .btn {
+        white-space: nowrap;
+    }
+
