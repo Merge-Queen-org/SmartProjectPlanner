@@ -1,6 +1,7 @@
 package dk.ek.smartprojectplanner.controller;
 
 import dk.ek.smartprojectplanner.model.Project;
+import dk.ek.smartprojectplanner.service.DashboardService;
 import dk.ek.smartprojectplanner.service.ProjectService;
 import dk.ek.smartprojectplanner.service.SubprojectService;
 import dk.ek.smartprojectplanner.service.TaskService;
@@ -31,6 +32,8 @@ class ProjectControllerTest {
 
     @MockitoBean
     private TaskService taskService;
+    @MockitoBean
+    private DashboardService dashboardService;
 
     // falsk service
     @Test
