@@ -89,4 +89,12 @@ public class TaskRepository {
         String sql = "SELECT * FROM task WHERE subproject_id = ?";
         return jdbcTemplate.query(sql, new TaskRowMapper(), subprojectId);
     }
+
+    // henter navnet på en medarbejder ud fra id
+    public String findEmployeeName(int employeeId) {
+        String sql = "SELECT employee_name FROM employee WHERE employee_id = ?";
+        List<String> names = jdbcTemplate.queryForList(sql, String.class, employeeId);
+        return names.isEmpty() ? "" : names.get(0);
+    }
+
 }

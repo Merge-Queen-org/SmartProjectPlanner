@@ -55,6 +55,12 @@ public class TaskService {
     public List<Task> findTasksBySubprojectId(int subprojectId) {
         return taskRepository.findTasksBySubprojectId(subprojectId);
     }
+
+    // henter navnet på en medarbejder
+    public String findEmployeeName(int employeeId) {
+        return taskRepository.findEmployeeName(employeeId);
+    }
+
     // lægger de estimerede timer sammen for en liste af tasks
     public int totalHours(List<Task> tasks) {
         int hours = 0;
