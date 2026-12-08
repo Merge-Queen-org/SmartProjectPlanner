@@ -9,7 +9,7 @@ import java.util.List;
 @Service
 public class DashboardService {
 
-    // Calculate total estimated hours across all projects
+    // Beregn det samlede estimerede antal timer på tværs af alle projekter
 
     public double totalEstimatedHours(List<ProjectSummary> summaries) {
 
