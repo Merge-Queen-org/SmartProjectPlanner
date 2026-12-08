@@ -1,20 +1,70 @@
-<!doctype html>
-<html lang="en" xmlns:www.thymeleaf.com>
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Smart Project Planner</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/dashboard.css}">
 </head>
 
 <body>
 <header th:replace="~{fragments :: header}"></header>
-<main>
 
+<main class="dashboard">
+<div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Status of all projects today <span th:text="${#temporals.format(#temporals.createToday(), 'dd MMM yyyy')}">15 Mar 2026</span></p>
+</div>
+
+    <div class="cards">
+    <div class="card">
+        <h2 class="card-label">Total estimated hours</h2>
+        <p class="card-value" th:text="${#numbers.formatDecimal(totalEstimatedHours,1,2)} + ' h'"> Total hours for all projects, and taks</p>
+        <p class="card-note">all tasks, all projects</p>
+    </div>
+
+    <div>
+        <h2 class="card-label">Needed per workday</h2>
+        <p class="card-value-blue" th:text="${#numbers.formatDecimal(totalHoursPerWorkingDay,1,2)} + ' h'"> Hours to meet everyday deadline</p>
+        <p class="card-note">to meet every deadline</p>
+    </div>
+
+    <div>
+        <h2 class="card-label">Project at risk</h2>
+        <p class="card-value-red" th:text="${projectsAtRisk}"> The number of project that at risk </p>
+        <p class="card-note">need more than 7.4 h/day</p>
+    </div>
+    </div>
+
+    <table class="dashboard-table">
+        <thead>
+        <tr>
+            <th> Project</th>
+            <th> Deadline</th>
+            <th class="number"> Estimated</th>
+            <th class="number"> Hours left</th>
+            <th class="number"> Workdays left</th>
+            <th class="number"> Needed per day</th>
+            <th> Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td class="project-name" th:text="${}">Web design</td>
+            <td> 15 Mar</td>
+            <td class="number"> 180 h</td>
+            <td class="number"> 152 h</td>
+            <td class="number"> 28</td>
+            <td class="number-needed-pay-day"> 5.4 h</td>
+            <td><span class="at-risk-status">On track or At Risk</span></td>
+        </tr>
+        </tbody>
+    </table>
 </main>
-
 <footer th:replace="~{fragments :: footer}"></footer>
 </body>
 </html>

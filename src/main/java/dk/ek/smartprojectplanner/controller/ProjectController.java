@@ -2,6 +2,8 @@ package dk.ek.smartprojectplanner.controller;
 
 import dk.ek.smartprojectplanner.model.Project;
 import dk.ek.smartprojectplanner.model.Task;
+import dk.ek.smartprojectplanner.model.ProjectSummary;
+import dk.ek.smartprojectplanner.service.DashboardService;
 import dk.ek.smartprojectplanner.service.ProjectService;
 import dk.ek.smartprojectplanner.service.SubprojectService;
 import dk.ek.smartprojectplanner.service.TaskService;
@@ -17,11 +19,13 @@ public class ProjectController {
     private final ProjectService projectService;
     private final TaskService taskService;
     private final SubprojectService subprojectService;
+    private final DashboardService dashboardService;
 
-    public ProjectController(ProjectService projectService, TaskService taskService, SubprojectService subprojectService) { // constructor injection
+    public ProjectController(ProjectService projectService, TaskService taskService, SubprojectService subprojectService, DashboardService dashboardService) { // constructor injection
         this.projectService = projectService;
         this.taskService = taskService;
         this.subprojectService = subprojectService;
+        this.dashboardService = dashboardService;
     }
 
     @GetMapping("/")
@@ -41,7 +45,13 @@ public class ProjectController {
     }
 
     @GetMapping("/dashboard")
-    public String showOverview() {
+    public String showOverview(Model model) {
+        List<ProjectSummary> summaries = projectService.getAllProjectSummaries();
+
+        model.addAttribute("totalEstimatedHours", dashboardService.totalEstimatedHours(summaries));
+        model.addAttribute("totalHoursPerWorkingDay", dashboardService.totalHoursPerWorkingDay(summaries));
+        model.addAttribute("projectsAtRisk", dashboardService.projectAtRisk(summaries));
+
         return "dashboard";
     }
 
