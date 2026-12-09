@@ -21,7 +21,7 @@ Celine
 
 ## Teknologier
 
-Java 25\
+Java 21\
 Spring Boot \
 Thymeleaf \
 MySQL \
