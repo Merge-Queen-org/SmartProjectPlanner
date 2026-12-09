@@ -22,20 +22,20 @@
 
     <div class="cards">
     <div class="card">
-        <h2 class="card-label">Total estimated hours</h2>
-        <p class="card-value" th:text="${#numbers.formatDecimal(totalHours,1,1)} + ' h'"> Total hours for all projects, and taks</p>
+        <h2 class="card-label">Estimated hours, total</h2>
+        <p class="card-value" th:text="${#numbers.formatDecimal(totalHours,1,0)} + ' h'"> Total hours for all projects, and tasks</p>
         <p class="card-note">all tasks, all projects</p>
     </div>
 
     <div class="card">
         <h2 class="card-label">Needed per workday</h2>
-        <p class="card-value-blue" th:text="${#numbers.formatDecimal(hoursPerDay,1,2)} + ' h'"> Hours to meet everyday deadline</p>
+        <p class="card-value-blue" th:text="${#numbers.formatDecimal(hoursPerDay,1,1)} + ' h'"> Hours to meet everyday deadline</p>
         <p class="card-note">to meet every deadline</p>
     </div>
 
     <div class="card">
-        <h2 class="card-label">Project at risk</h2>
-        <p class="card-value-red" th:text="|${projectsAtRisk}/${dashboard.size()}|"> The number of project that at risk  1of 4</p>
+        <h2 class="card-label">Projects at risk</h2>
+        <p class="card-value-red" th:text="|${projectsAtRisk} of ${dashboard.size()}|"> The number of project that at risk  1of 4</p>
         <p class="card-note">need more than 7.4 h/day</p>
     </div>
     </div>
@@ -53,14 +53,14 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:each="summary : ${dashboard}">
+        <tr th:each="summary : ${dashboard}" th:classappend="${summary.risk.name() == 'AT_RISK'} ? 'at-risk' : 'on-track'">
             <td class="project-name" th:text="${summary.project.projectName}">Project Name</td>
             <td th:text="${#temporals.format(summary.project.projectDeadline, 'dd MMM')}"> Deadline, 15 Mar</td>
             <td class="number" th:text="${#numbers.formatDecimal(summary.totalHours,1,0)} + ' h'"> Estimated,180 h</td>
-            <td class="number" th:text="${summary.getRemainingHours()} + ' h'">  152 h</td>
+            <td class="number" th:text="${#numbers.formatDecimal(summary.getRemainingHours(),1,0)} + ' h'">  152 h</td>
             <td class="number" th:text="${summary.getWorkingDaysUntilDeadline()}"> 28</td>
             <td class="number-needed-pay-day" th:text="${#numbers.formatDecimal(summary.getHoursPerWorkingDay(),1,1) + ' h'}"> 5.4 h</td>
-            <td><span class="at-risk-status" th:classappend="${summary.risk.getLabel()}">On track or At Risk</span></td>
+            <td><span class="at-risk-status" th:text="${summary.risk.getLabel()}">On track or At Risk</span></td>
         </tr>
         </tbody>
     </table>

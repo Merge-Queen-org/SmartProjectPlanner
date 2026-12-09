@@ -1,6 +1,6 @@
 package dk.ek.smartprojectplanner.model;
 
-public enum ProjectRisk {
+public enum  ProjectRisk {
     ON_TRACK("On track"),
     AT_RISK("At risk");
 
