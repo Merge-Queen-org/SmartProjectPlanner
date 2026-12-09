@@ -71,6 +71,7 @@ class TaskControllerTest {
 
         when(taskService.findTaskById(3)).thenReturn(new Task());
         when(taskService.findAllEmployees()).thenReturn(Collections.emptyList());// This creates an empty List.
+        when(taskService.findEmployeeName(0)).thenReturn(""); // mock giver tomt navn
         //Collections is a built-in Java utility class from java.util.
         //It provides methods for working with collections such as Lists, Sets and Maps.
 
