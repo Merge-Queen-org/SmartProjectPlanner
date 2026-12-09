@@ -22,14 +22,14 @@
 
         <label>Status</label>
         <select name="taskStatus" required>
-            <option th:each="v : ${T(dk.ek.smartprojectplanner.model.TaskStatus).values()}"
-                    th:value="${v}" th:text="${v}" th:selected="${v == task.taskStatus}"></option>
+            <option th:each="status : ${taskStatuses}"
+                    th:value="${status}" th:text="${status}" th:selected="${status == task.taskStatus}"></option>
         </select>
 
         <label>Priority</label>
         <select name="priority" required>
-            <option th:each="v : ${T(dk.ek.smartprojectplanner.model.TaskPriority).values()}"
-                    th:value="${v}" th:text="${v}" th:selected="${v == task.priority}"></option>
+            <option th:each="priority : ${priorities}"
+                    th:value="${priority}" th:text="${priority}" th:selected="${priority == task.priority}"></option>
         </select>
 
         <label>Description</label>

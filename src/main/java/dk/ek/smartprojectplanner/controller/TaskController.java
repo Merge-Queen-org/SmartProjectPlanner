@@ -67,10 +67,9 @@ public class TaskController {
         model.addAttribute("task", task);
 
         model.addAttribute("employees", employees);
-        model.addAttribute("assigneeName", employees.stream()
-                .filter(e -> e.getEmployeeId() == task.getEmployeeId())
-                .map(Employee::getEmployeeName)
-                .findFirst().orElse(""));
+        model.addAttribute("assigneeName", taskService.findEmployeeName(task.getEmployeeId()));
+        model.addAttribute("taskStatuses", TaskStatus.values());
+        model.addAttribute("priorities", TaskPriority.values());
         return "edit-task";
     }
 
