@@ -23,19 +23,19 @@
     <div class="cards">
     <div class="card">
         <h2 class="card-label">Total estimated hours</h2>
-        <p class="card-value" th:text="${#numbers.formatDecimal(totalEstimatedHours,1,1)} + ' h'"> Total hours for all projects, and taks</p>
+        <p class="card-value" th:text="${#numbers.formatDecimal(totalHours,1,1)} + ' h'"> Total hours for all projects, and taks</p>
         <p class="card-note">all tasks, all projects</p>
     </div>
 
-    <div>
+    <div class="card">
         <h2 class="card-label">Needed per workday</h2>
-        <p class="card-value-blue" th:text="${#numbers.formatDecimal(totalHoursPerWorkingDay,1,2)} + ' h'"> Hours to meet everyday deadline</p>
+        <p class="card-value-blue" th:text="${#numbers.formatDecimal(hoursPerDay,1,2)} + ' h'"> Hours to meet everyday deadline</p>
         <p class="card-note">to meet every deadline</p>
     </div>
 
-    <div>
+    <div class="card">
         <h2 class="card-label">Project at risk</h2>
-        <p class="card-value-red" th:text="${projectsAtRisk}"> The number of project that at risk </p>
+        <p class="card-value-red" th:text="|${projectsAtRisk}/${dashboard.size()}|"> The number of project that at risk  1of 4</p>
         <p class="card-note">need more than 7.4 h/day</p>
     </div>
     </div>
@@ -60,7 +60,7 @@
             <td class="number" th:text="${summary.getRemainingHours()} + ' h'">  152 h</td>
             <td class="number" th:text="${summary.getWorkingDaysUntilDeadline()}"> 28</td>
             <td class="number-needed-pay-day" th:text="${#numbers.formatDecimal(summary.getHoursPerWorkingDay(),1,1) + ' h'}"> 5.4 h</td>
-            <td><span class="at-risk-status" th:text="${summary.risk.getLabel()}">On track or At Risk</span></td>
+            <td><span class="at-risk-status" th:classappend="${summary.risk.getLabel()}">On track or At Risk</span></td>
         </tr>
         </tbody>
     </table>
