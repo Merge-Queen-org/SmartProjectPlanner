@@ -1,0 +1,76 @@
+.dashboard {
+    width: 100%;
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.cards {
+    display: flex;
+    gap: 24px;
+    margin: 0 0 28px;
+}
+.card {
+    flex: 1;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 22px 28px;
+}
+.card-label {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #4b5563;
+}
+.card-note {
+    margin: 4px 0 0;
+    font-size: 16px;
+    color: #4b5563;
+}
+.card-value, .card-value-blue, .card-value-red {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0;
+}
+.card-value-blue { color: #1d4ed8; }
+.card-value-red  { color: #b91c1c; }
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+}
+
+.dashboard-table th, .dashboard-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.dashboard-table th {
+    color: #4b5563;
+}
+
+.dashboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.number, .number-needed-pay-day { text-align: center !important; }
+.project-name { font-weight: bold; }
+
+tr.on-track .number-needed-pay-day { color: #1d4ed8; }
+tr.at-risk  .number-needed-pay-day { color: #b91c1c; }
+
+.at-risk-status {
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+tr.on-track .at-risk-status { background: #dcfce7; color: #166534; }
+tr.at-risk  .at-risk-status { background: #fee2e2; color: #b91c1c; }

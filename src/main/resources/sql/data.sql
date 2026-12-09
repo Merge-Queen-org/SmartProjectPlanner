@@ -18,7 +18,8 @@ INSERT INTO project (project_id, office_id, project_name, project_description, p
 VALUES (1, 1, 'Website redesign', 'New responsive website for Alpha Solutions with updated branding.', '2027-02-01',
         '2027-03-15'),
        (2, 2, 'Mobile app MVP', 'First version of a booking app for iOS and Android.', '2027-01-15', '2027-03-01'),
-       (3, 3, 'CRM integration', 'Connect the sales system to the customer database.', '2027-03-01', '2027-04-30');
+       (3, 3, 'CRM integration', 'Connect the sales system to the customer database.', '2027-03-01', '2027-04-30'),
+       (4, 1, 'Urgent demo', 'Test project that is at risk.', CURDATE(), DATE_ADD(CURDATE(), INTERVAL 7 DAY));
 
 -- Subprojects
 INSERT INTO subproject (subproject_id, project_id, subproject_name, subproject_description)
@@ -32,7 +33,9 @@ VALUES
 (5, 2, 'App', 'Screens and navigation in the app.'),
 -- CRM integration
 (6, 3, 'Analysis', 'Map data fields between the two systems.'),
-(7, 3, 'Integration', 'Build and test the data sync.');
+(7, 3, 'Integration', 'Build and test the data sync.'),
+-- Urgent demo
+(8, 4, 'Crunch', 'Too much work, too little time.');
 
 -- Tasks
 INSERT INTO task (task_id, subproject_id, employee_id, task_name, task_status, task_priority, task_description,
@@ -58,7 +61,9 @@ VALUES
 -- CRM integration / Analysis
 (11, 6, 4, 'Map data fields', 'TODO', 'MEDIUM', NULL, 10, '2027-03-01', '2027-03-08'),
 -- CRM integration / Integration
-(12, 7, NULL, 'Build sync job', 'BACKLOG', 'NONE', NULL, 30, NULL, NULL);
+(12, 7, NULL, 'Build sync job', 'BACKLOG', 'NONE', NULL, 30, NULL, NULL),
+-- Urgent demo / Crunch
+(13, 8, NULL, 'Big task', 'TODO', 'URGENT', NULL, 45, NULL, NULL);
 
 -- Subtasks
 INSERT INTO subtask (subtask_id, task_id, subtask_name, subtask_done)
