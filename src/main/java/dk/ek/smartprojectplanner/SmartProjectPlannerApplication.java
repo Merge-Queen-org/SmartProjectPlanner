@@ -9,5 +9,4 @@ public class SmartProjectPlannerApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(SmartProjectPlannerApplication.class, args);
 	}
-
 }
