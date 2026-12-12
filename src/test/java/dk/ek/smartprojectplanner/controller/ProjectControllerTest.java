@@ -32,6 +32,7 @@ class ProjectControllerTest {
 
     @MockitoBean
     private TaskService taskService;
+
     @MockitoBean
     private DashboardService dashboardService;
 
@@ -72,4 +73,12 @@ class ProjectControllerTest {
         verify(projectService).createProject(any(Project.class));
         //Project.class tells Mockito that the object must be of type Project.
     }
+
+    @Test
+    void showOverview() throws Exception{
+        mockMvc.perform(get("/dashboard"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("dashboard"))
+                .andExpect(model().attributeExists("dashboard"));
     }
+}
