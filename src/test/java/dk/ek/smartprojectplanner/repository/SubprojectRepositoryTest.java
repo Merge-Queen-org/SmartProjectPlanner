@@ -22,18 +22,18 @@ public class SubprojectRepositoryTest {
 
     // tjekker at to nye delprojekter bliver gemt
     @Test
-    void saveNewSubproject_addSubproject(){
-        Subproject subproject = new Subproject(0,1,"Backend", "API");
-        Subproject subproject1 = new Subproject(3,1,"Backend", "Testing");
+    void saveNewSubproject_addSubproject() {
+        Subproject subproject = new Subproject(0, 1, "Backend", "API");
+        Subproject subproject1 = new Subproject(3, 1, "Backend", "Testing");
 
         Integer before = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM subproject WHERE project_id = 1",Integer.class);
+                "SELECT COUNT(*) FROM subproject WHERE project_id = 1", Integer.class);
 
         subprojectRepository.saveNewSubproject(subproject);
         subprojectRepository.saveNewSubproject(subproject1);
 
         Integer after = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM subproject WHERE project_id = 1",Integer.class);
+                "SELECT COUNT(*) FROM subproject WHERE project_id = 1", Integer.class);
 
         assertEquals(before + 2, after);
     }
