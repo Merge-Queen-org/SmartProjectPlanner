@@ -1,5 +1,9 @@
 package dk.ek.smartprojectplanner.model;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 import java.time.LocalDate;
 
 public class Project {
@@ -7,9 +11,14 @@ public class Project {
     private int projectId;
     private int officeId;
     private String officeName;
+    @NotBlank(message = "Project name is required") // defines the validation rule.
+    @Size(max = 100, message = "Project name cannot exceed 100 characters")
     private String projectName;
+    @Size(max = 500)
     private String projectDescription;
+    @NotNull(message = "Start date is required")
     private LocalDate projectStartDate;
+    @NotNull(message = "Deadline is required")
     private LocalDate projectDeadline;
 
 //No-argument constructor
