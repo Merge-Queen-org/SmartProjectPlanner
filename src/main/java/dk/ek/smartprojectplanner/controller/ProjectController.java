@@ -7,8 +7,10 @@ import dk.ek.smartprojectplanner.service.DashboardService;
 import dk.ek.smartprojectplanner.service.ProjectService;
 import dk.ek.smartprojectplanner.service.SubprojectService;
 import dk.ek.smartprojectplanner.service.TaskService;
+import jakarta.validation.Valid;
 import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -126,7 +128,13 @@ public class ProjectController {
     //Save the new project
     //@ModelAttribute receives the project information from the HTML form and maps it to a Project object.
     @PostMapping("/projects/create")
-    public String createProject(@ModelAttribute Project project) {
+    public String createProject(@Valid @ModelAttribute Project project, BindingResult result, Model model) {
+//@Valid activates the validation when the form is submitted.
+        //BindingResult catches the validation errors.
+        if (result.hasErrors()){
+            model.addAttribute("offices",projectService.getAllOffices());
+            return "createProject";
+        }
         projectService.createProject(project);
         return "redirect:/projects";
     }
