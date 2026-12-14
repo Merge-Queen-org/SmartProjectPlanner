@@ -2,13 +2,13 @@ package dk.ek.smartprojectplanner.model;
 
 public class ProjectSummary {
 
-    private Project project;
-    private double totalHours;
-    private double remainingHours;
-    private int taskCount;
-    private int workingDaysUntilDeadline;
-    private double hoursPerWorkingDay;
-    private ProjectRisk risk;
+    private final Project project;
+    private final double totalHours;
+    private final double remainingHours;
+    private final int taskCount;
+    private final int workingDaysUntilDeadline;
+    private final double hoursPerWorkingDay;
+    private final ProjectRisk risk;
 
     public ProjectSummary(Project project,
                           double totalHours,
