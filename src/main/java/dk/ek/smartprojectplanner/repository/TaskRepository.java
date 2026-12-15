@@ -75,7 +75,16 @@ public class TaskRepository {
             ps.setString(1, name);
             return ps;
         }, keyHolder);
-        return keyHolder.getKey().intValue();
+        // hent det nye id fra databasen
+        Number key = keyHolder.getKey();
+        // hent det nye id fra databasen
+        if (key == null) {
+            // tjek om databasen gav et id tilbage
+            throw new IllegalStateException("Kunne ikke hente id på opgaven");
+            // giv en tydelig fejl i stedet for crash
+        }
+        return key.intValue();
+        // returnér id'et som tal
     }
 
     // gemmer en ny subtask under en task

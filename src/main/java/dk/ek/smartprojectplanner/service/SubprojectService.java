@@ -20,43 +20,44 @@ public class SubprojectService {
     }
 
     // henter alle delprojekter for et projekt
-    public List<Subproject> getSubprojects (int projectId){
+    public List<Subproject> getSubprojects(int projectId) {
         return projectService.getSubProjectsByProjectId(projectId);
     }
 
     // gemmer et nyt delprojekt
-    public void saveNewSubproject(int projectId, Subproject subproject){
+    public void saveNewSubproject(int projectId, Subproject subproject) {
         validateSubproject(subproject);
         subproject.setProjectId(projectId);
         subprojectRepository.saveNewSubproject(subproject);
     }
 
     // tjekker navn og beskrivelse
-    private void validateSubproject(Subproject subproject){
-        if (subproject.getSubprojectName() == null || subproject.getSubprojectName().isBlank()){
-            throw  new IllegalArgumentException("Name must not be blank");
+    private void validateSubproject(Subproject subproject) {
+        if (subproject.getSubprojectName() == null || subproject.getSubprojectName().isBlank()) {
+            throw new IllegalArgumentException("Name must not be blank");
         }
-        if (subproject.getSubprojectName().length() > 100){
+        if (subproject.getSubprojectName().length() > 100) {
             throw new IllegalArgumentException("Name must be at most 100 characters");
         }
-        if (subproject.getSubprojectDescription() != null && subproject.getSubprojectDescription().length()>1000){
+        if (subproject.getSubprojectDescription() != null && subproject.getSubprojectDescription().length() > 1000) {
             throw new IllegalArgumentException("Description must not be more than 1000 characters");
         }
     }
 
     // henter et delprojekt ud fra id
-    public Subproject findSubprojectById (int subprojectId){
+    public Subproject findSubprojectById(int subprojectId) {
         return subprojectRepository.findSubprojectById(subprojectId);
     }
+
     // Deletes one subproject by its id.
     //Returns true if a row was deleted, false if the id was not found.
     @Transactional
-    public boolean deleteSubproject(int subprojectId){
+    public boolean deleteSubproject(int subprojectId) {
         return subprojectRepository.deleteSubproject(subprojectId);
     }
 
     // gemmer ændringerne
-    public boolean updateSubproject(int subprojectId, Subproject subproject ){
+    public boolean updateSubproject(int subprojectId, Subproject subproject) {
         return subprojectRepository.updateSubproject(subprojectId, subproject);
     }
 }

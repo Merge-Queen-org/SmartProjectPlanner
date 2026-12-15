@@ -20,13 +20,12 @@ public class ProjectController {
 
     private final ProjectService projectService;
     private final TaskService taskService;
-    private final SubprojectService subprojectService;
+
     private final DashboardService dashboardService;
 
-    public ProjectController(ProjectService projectService, TaskService taskService, SubprojectService subprojectService,DashboardService dashboardService) { // constructor injection
+    public ProjectController(ProjectService projectService, TaskService taskService, DashboardService dashboardService) { // constructor injection
         this.projectService = projectService;
         this.taskService = taskService;
-        this.subprojectService = subprojectService;
         this.dashboardService = dashboardService;
     }
 
@@ -49,15 +48,27 @@ public class ProjectController {
     @GetMapping("/dashboard")
     public String showOverview(Model model) {
         List<ProjectSummary> summaries = projectService.getAllProjectSummaries();
-        model.addAttribute("dashboard",summaries);
-        model.addAttribute("totalHours",dashboardService.totalEstimatedHours(summaries));
-        model.addAttribute("hoursPerDay",dashboardService.totalHoursPerWorkingDay(summaries));
+        model.addAttribute("dashboard", summaries);
+        model.addAttribute("totalHours", dashboardService.totalEstimatedHours(summaries));
+        model.addAttribute("hoursPerDay", dashboardService.totalHoursPerWorkingDay(summaries));
         model.addAttribute("projectsAtRisk",
                 dashboardService.projectAtRisk(summaries));
 
         return "dashboard";
     }
 
+    // See all subprojects (Jenny's page)
+    @GetMapping("/projects/{projectId}/subprojects/all")
+    public String getSubProjects(@PathVariable int projectId, Model model) {
+        Project project = projectService.getProjectById(projectId);
+        if (project == null) return "redirect:/projects";
+
+        model.addAttribute("subprojects", projectService.getSubProjectsByProjectId(projectId));
+        model.addAttribute("projectId", projectId);
+        model.addAttribute("project", project);
+        List<Task> tasks = projectService.findTasksByProjectId(projectId);
+        model.addAttribute("taskCount", tasks.size());
+        model.addAttribute("totalHours", taskService.totalHours(tasks));
 
 
     // viser "er du sikker?" siden
