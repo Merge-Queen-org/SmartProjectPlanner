@@ -5,7 +5,6 @@ import dk.ek.smartprojectplanner.model.ProjectSummary;
 import dk.ek.smartprojectplanner.model.Task;
 import dk.ek.smartprojectplanner.service.DashboardService;
 import dk.ek.smartprojectplanner.service.ProjectService;
-import dk.ek.smartprojectplanner.service.SubprojectService;
 import dk.ek.smartprojectplanner.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.ui.Model;
@@ -56,20 +55,6 @@ public class ProjectController {
 
         return "dashboard";
     }
-
-    // See all subprojects (Jenny's page)
-    @GetMapping("/projects/{projectId}/subprojects/all")
-    public String getSubProjects(@PathVariable int projectId, Model model) {
-        Project project = projectService.getProjectById(projectId);
-        if (project == null) return "redirect:/projects";
-
-        model.addAttribute("subprojects", projectService.getSubProjectsByProjectId(projectId));
-        model.addAttribute("projectId", projectId);
-        model.addAttribute("project", project);
-        List<Task> tasks = projectService.findTasksByProjectId(projectId);
-        model.addAttribute("taskCount", tasks.size());
-        model.addAttribute("totalHours", taskService.totalHours(tasks));
-
 
     // viser "er du sikker?" siden
     @GetMapping("/projects/{projectId}/delete")
