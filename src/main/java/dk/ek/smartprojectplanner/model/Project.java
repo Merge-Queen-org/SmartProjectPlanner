@@ -3,6 +3,7 @@ package dk.ek.smartprojectplanner.model;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
@@ -16,18 +17,20 @@ public class Project {
     private String projectName;
     @Size(max = 500)
     private String projectDescription;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @NotNull(message = "Start date is required")
     private LocalDate projectStartDate;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @NotNull(message = "Deadline is required")
     private LocalDate projectDeadline;
 
-//No-argument constructor
-   //Used by Spring when it creates a Project object through @ModelAttribute.
+    //No-argument constructor
+    //Used by Spring when it creates a Project object through @ModelAttribute.
     public Project() {
     }
 
     public Project(int projectId, int officeId, String officeName, String projectName,
-                   String projectDescription, LocalDate projectStartDate, LocalDate projectDeadline){
+                   String projectDescription, LocalDate projectStartDate, LocalDate projectDeadline) {
         this.projectId = projectId;
         this.officeId = officeId;
         this.officeName = officeName;
@@ -92,4 +95,6 @@ public class Project {
     public void setOfficeName(String officeName) {
         this.officeName = officeName;
     }
+
+
 }

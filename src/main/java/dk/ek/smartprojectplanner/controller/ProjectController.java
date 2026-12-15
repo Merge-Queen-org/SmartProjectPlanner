@@ -86,7 +86,9 @@ public class ProjectController {
 
     //Save edited project
     @PostMapping("/projects/edit/{id}")
-    public String editProject(@PathVariable int id, @ModelAttribute Project project) {
+    public String editProject(@PathVariable int id, @Valid @ModelAttribute Project project, BindingResult result) {
+
+
         projectService.editProject(id, project);
         return "redirect:/projects";
     }

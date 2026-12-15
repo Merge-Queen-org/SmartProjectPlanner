@@ -102,6 +102,9 @@ public class ProjectRepository {
                 project.getProjectDeadline(),
                 projectId
         );
+
+
+
     }
     public List<Office> findAllOffices() {
         String sql = """
@@ -121,7 +124,7 @@ public class ProjectRepository {
             (office_id, project_name, project_description, project_start_date, project_deadline)
             VALUES (?, ?, ?, ?, ?)
             """;
-        // weuse jdbcTemplate.update(), you execute an SQL command that changes data in your database.
+        // we use jdbcTemplate.update(), you execute an SQL command that changes data in your database.
         jdbcTemplate.update(sql,
                 project.getOfficeId(),
                 project.getProjectName(),
