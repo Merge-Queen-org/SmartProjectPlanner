@@ -52,7 +52,7 @@ class SubprojectControllerTest {
 
                 mockMvc.perform(post("/projects/2/subprojects/create")
                                 .param("subprojectName", "Kwan")
-                                .param("subprojectDescription", "hckjsgfhw"))
+                                .param("subprojectDescription", "Tool for managing resources"))
 
                         .andExpect(status().is3xxRedirection())
                         .andExpect(redirectedUrl("/projects/2/subprojects/all"));
@@ -66,7 +66,7 @@ class SubprojectControllerTest {
     when(projectService.getProjectById(99)).thenReturn(null);
         mockMvc.perform(get("/projects/99/subprojects/create")
                         .param("subprojectName", "Kwan")
-                        .param("subprojectDescription", "hckjsgfhw"))
+                        .param("subprojectDescription", "Tool for managing resources"))
 
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/projects"));
@@ -81,7 +81,7 @@ class SubprojectControllerTest {
 
         mockMvc.perform(post("/projects/2/subprojects/create")
                 .param("subprojectName", "Kwan")
-                .param("subprojectDescription", "hckjsgfhw"))
+                .param("subprojectDescription", "Tool for managing resources"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("createSubproject"))
                 .andExpect(model().attributeExists("project"))
