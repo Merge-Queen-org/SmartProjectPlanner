@@ -2,10 +2,8 @@ package dk.ek.smartprojectplanner.controller;
 
 import dk.ek.smartprojectplanner.model.Project;
 import dk.ek.smartprojectplanner.model.ProjectSummary;
-import dk.ek.smartprojectplanner.model.Task;
 import dk.ek.smartprojectplanner.service.DashboardService;
 import dk.ek.smartprojectplanner.service.ProjectService;
-import dk.ek.smartprojectplanner.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
@@ -18,13 +16,11 @@ import java.util.List;
 public class ProjectController {
 
     private final ProjectService projectService;
-    private final TaskService taskService;
 
     private final DashboardService dashboardService;
 
-    public ProjectController(ProjectService projectService, TaskService taskService, DashboardService dashboardService) { // constructor injection
+    public ProjectController(ProjectService projectService, DashboardService dashboardService) { // constructor injection
         this.projectService = projectService;
-        this.taskService = taskService;
         this.dashboardService = dashboardService;
     }
 
