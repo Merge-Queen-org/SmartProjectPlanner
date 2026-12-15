@@ -1,32 +1,56 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>Tasks</title>
-  <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta charset="UTF-8">
+    <title>Tasks</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <!-- header fra fragments -->
 <div th:replace="~{fragments :: header}"></div>
 
-<main class="card">
-  <h2>Tasks</h2>
+<div class="task-boxes">
 
-  <!-- hvis der ingen tasks er -->
-  <p th:if="${#lists.isEmpty(tasks)}">No tasks yet.</p>
+    <!-- boks 1: tasks -->
+    <main class="card">
+        <h2>Tasks</h2>
+        <p th:if="${#lists.isEmpty(tasks)}">No tasks yet.</p>
+        <ul class="task-list">
+            <li th:each="task : ${tasks}">
+                <a th:href="@{/tasks/{id}/edit(id=${task.taskId})}" th:text="${task.taskName}">Task</a>
+                <span th:text="${task.taskEstimatedHours} + ' h'">0 h</span>
+            </li>
+        </ul>
+        <a th:href="@{/subprojects/{id}/tasks/create(id=${subprojectId})}" class="button">+ Add task</a>
+    </main>
 
-  <!-- liste med tasks, klik for at redigere -->
-  <ul class="task-list">
-    <li th:each="task : ${tasks}">
-      <a th:href="@{/tasks/{id}/edit(id=${task.taskId})}" th:text="${task.taskName}">Task</a>
-      <span th:text="${task.taskEstimatedHours} + ' h'">0 h</span>
-    </li>
-  </ul>
+    <!-- boks 2: subtasks -->
+    <section class="card" th:if="${!#lists.isEmpty(tasks)}">
+        <h2>Subtasks</h2>
+        <p th:if="${#lists.isEmpty(subtasks)}">No subtasks yet.</p>
+        <ul class="task-list">
+            <li th:each="sub : ${subtasks}">
+                <span th:text="${sub.subtaskName}">Subtask</span>
+                <!-- slet subtask -->
+                <form th:action="@{/subtasks/{id}/delete(id=${sub.subtaskId})}" method="post">
+                    <input type="hidden" name="subprojectId" th:value="${subprojectId}">
+                    <button class="delete-sub">Delete</button>
+                </form>
+            </li>
+        </ul>
 
-  <!-- ny task til samme subprojekt -->
-  <a th:href="@{/subprojects/{id}/tasks/create(id=${subprojectId})}" class="button">+ Add task</a>
-</main>
+        <!-- tilføj subtask -->
+        <form method="post" onsubmit="this.action = '/tasks/' + this.taskId.value + '/subtasks/create'">
+            <select name="taskId">
+                <option th:each="task : ${tasks}" th:value="${task.taskId}" th:text="${task.taskName}">Task</option>
+            </select>
+            <input name="subtaskName" placeholder="New subtask" required>
+            <button class="button">+ Add subtask</button>
+        </form>
+    </section>
+
+</div>
 
 </body>
 </html>

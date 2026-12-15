@@ -61,6 +61,16 @@ public class TaskService {
         return taskRepository.findEmployeeName(employeeId);
     }
 
+    // henter subtasks til et subprojekt
+    public List<Subtask> findSubtasksBySubprojectId(int subprojectId) {
+        return taskRepository.findSubtasksBySubprojectId(subprojectId);
+    }
+
+    // sletter en subtask
+    public void deleteSubtask(int subtaskId) {
+        taskRepository.deleteSubtask(subtaskId);
+    }
+
     // lægger de estimerede timer sammen for en liste af tasks
     public int totalHours(List<Task> tasks) {
         int hours = 0;

@@ -373,3 +373,27 @@ body {
     line-height: 1.5;
     max-width: 520px;
 }
+
+
+.task-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+
+.task-boxes .card {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+
+.delete-sub {
+    padding: 4px 10px;
+    background: white;
+    color: #b91c1c;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    cursor: pointer;
+}

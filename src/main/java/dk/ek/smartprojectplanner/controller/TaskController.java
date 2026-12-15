@@ -113,8 +113,16 @@ public class TaskController {
     @GetMapping("/subprojects/{subprojectId}/tasks")
     public String showTasks(@PathVariable int subprojectId, Model model) {
         model.addAttribute("tasks", taskService.findTasksBySubprojectId(subprojectId));
+        model.addAttribute("subtasks", taskService.findSubtasksBySubprojectId(subprojectId));
         model.addAttribute("subprojectId", subprojectId);
         return "tasks";
+    }
+
+    // sletter en subtask og går tilbage til tasks-siden
+    @PostMapping("/subtasks/{subtaskId}/delete")
+    public String deleteSubtask(@PathVariable int subtaskId, @RequestParam int subprojectId) {
+        taskService.deleteSubtask(subtaskId);
+        return "redirect:/subprojects/" + subprojectId + "/tasks";
     }
     
 }
