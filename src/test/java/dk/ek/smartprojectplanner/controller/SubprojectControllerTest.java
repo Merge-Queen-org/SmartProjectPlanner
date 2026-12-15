@@ -52,7 +52,7 @@ class SubprojectControllerTest {
 
                 mockMvc.perform(post("/projects/2/subprojects/create")
                                 .param("subprojectName", "Kwan")
-                                .param("subprojectDescription", "hckjsgfhw"))
+                                .param("subprojectDescription", "Tool for managing resources"))
 
                         .andExpect(status().is3xxRedirection())
                         .andExpect(redirectedUrl("/projects/2/subprojects/all"));
@@ -66,7 +66,7 @@ class SubprojectControllerTest {
     when(projectService.getProjectById(99)).thenReturn(null);
         mockMvc.perform(get("/projects/99/subprojects/create")
                         .param("subprojectName", "Kwan")
-                        .param("subprojectDescription", "hckjsgfhw"))
+                        .param("subprojectDescription", "Tool for managing resources"))
 
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/projects"));
@@ -81,11 +81,59 @@ class SubprojectControllerTest {
 
         mockMvc.perform(post("/projects/2/subprojects/create")
                 .param("subprojectName", "Kwan")
-                .param("subprojectDescription", "hckjsgfhw"))
+                .param("subprojectDescription", "Tool for managing resources"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("createSubproject"))
                 .andExpect(model().attributeExists("project"))
                 .andExpect(model().attribute("error", "Name must not be blank"));
 
+    }
+
+    // viser formularen igen når navnet er tomt, og gemmer ikke
+    @Test
+    void createSubproject_blankNameAndNotSave() throws Exception {
+        when(projectService.getProjectById(2)).thenReturn(new Project());
+
+        mockMvc.perform(post("/projects/2/subprojects/create")
+                        .param("subprojectName", "   ")
+                        .param("subprojectDescription", "beskrivelse"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("createSubproject"))
+                .andExpect(model().attributeHasFieldErrors("subproject", "subprojectName"))
+                .andExpect(model().attributeExists("project"));
+
+        verify(subprojectService, never()).saveNewSubproject(anyInt(), any(Subproject.class));
+    }
+
+    // viser formularen igen når navnet er længere end 100 tegn
+    @Test
+    void createSubproject_nameTooLongAndNotSave() throws Exception {
+        when(projectService.getProjectById(2)).thenReturn(new Project());
+
+        mockMvc.perform(post("/projects/2/subprojects/create")
+                        .param("subprojectName", "a".repeat(101))
+                        .param("subprojectDescription", "beskrivelse"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("createSubproject"))
+                .andExpect(model().attributeHasFieldErrors("subproject", "subprojectName"));
+
+        verify(subprojectService, never()).saveNewSubproject(anyInt(), any(Subproject.class));
+    }
+
+    // viser edit-siden igen når navnet er tomt, og opdaterer ikke
+    @Test
+    void updateSubproject_blankNameAndNotUpdate() throws Exception {
+        when(subprojectService.findSubprojectById(5)).thenReturn(new Subproject(5, 2, "Gammelt navn", "beskrivelse"));
+        when(projectService.getProjectById(2)).thenReturn(new Project());
+
+        mockMvc.perform(post("/subprojects/5/update")
+                        .param("subprojectName", "")
+                        .param("subprojectDescription", "beskrivelse"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("editSubproject"))
+                .andExpect(model().attributeHasFieldErrors("subproject", "subprojectName"))
+                .andExpect(model().attributeExists("project"));
+
+        verify(subprojectService, never()).updateSubproject(anyInt(), any(Subproject.class));
     }
 }
