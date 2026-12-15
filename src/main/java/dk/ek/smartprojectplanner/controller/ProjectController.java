@@ -5,7 +5,6 @@ import dk.ek.smartprojectplanner.model.ProjectSummary;
 import dk.ek.smartprojectplanner.model.Task;
 import dk.ek.smartprojectplanner.service.DashboardService;
 import dk.ek.smartprojectplanner.service.ProjectService;
-import dk.ek.smartprojectplanner.service.SubprojectService;
 import dk.ek.smartprojectplanner.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.ui.Model;
