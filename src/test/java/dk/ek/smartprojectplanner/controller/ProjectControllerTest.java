@@ -102,4 +102,19 @@ class ProjectControllerTest {
                 .andExpect(model().attributeExists("dashboard"));
     }
 
+    @Test
+    void editProject_redirectsToProjects() throws Exception {
+
+        mockMvc.perform(post("/projects/edit/1")
+                        .param("officeId","1")
+                        .param("projectName","Project Jenny")
+                        .param("projectDescription","this is a test")
+                        .param("projectStartDate","2026-11-16")
+                        .param("projectDeadline", "2027-01-31"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/projects"));
+
+        verify(projectService).editProject(eq(1), any(Project.class));
+    }
+
 }
