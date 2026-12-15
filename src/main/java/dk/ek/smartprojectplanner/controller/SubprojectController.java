@@ -34,7 +34,21 @@ public class SubprojectController {
         model.addAttribute("project", project);
         return "createSubproject";
     }
+    // See all subprojects (Jenny's page)
+    @GetMapping("/projects/{projectId}/subprojects/all")
+    public String getSubProjects(@PathVariable int projectId, Model model) {
+        Project project = projectService.getProjectById(projectId);
+        if (project == null) return "redirect:/projects";
 
+        model.addAttribute("subprojects", projectService.getSubProjectsByProjectId(projectId));
+        model.addAttribute("projectId", projectId);
+        model.addAttribute("project", project);
+        List<Task> tasks = projectService.findTasksByProjectId(projectId);
+        model.addAttribute("taskCount", tasks.size() );
+        model.addAttribute("totalHours", taskService.totalHours(tasks));
+
+        return "seeAllSubprojects";
+    }
     // Gem delprojektet
     @PostMapping("/projects/{projectId}/subprojects/create")
     public String createSubproject(@PathVariable int projectId,

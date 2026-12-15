@@ -70,8 +70,6 @@ public class ProjectController {
         model.addAttribute("taskCount", tasks.size());
         model.addAttribute("totalHours", taskService.totalHours(tasks));
 
-        return "seeAllSubprojects";
-    }
 
     // viser "er du sikker?" siden
     @GetMapping("/projects/{projectId}/delete")
