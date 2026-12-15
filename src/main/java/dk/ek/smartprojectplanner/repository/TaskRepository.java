@@ -4,6 +4,7 @@ import dk.ek.smartprojectplanner.model.Employee;
 import dk.ek.smartprojectplanner.model.Subtask;
 import dk.ek.smartprojectplanner.model.Task;
 import dk.ek.smartprojectplanner.rowMapper.EmployeeRowMapper;
+import dk.ek.smartprojectplanner.rowMapper.SubtaskRowMapper;
 import dk.ek.smartprojectplanner.rowMapper.TaskRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -104,6 +105,17 @@ public class TaskRepository {
         String sql = "SELECT employee_name FROM employee WHERE employee_id = ?";
         List<String> names = jdbcTemplate.queryForList(sql, String.class, employeeId);
         return names.isEmpty() ? "" : names.get(0);
+    }
+
+    // henter alle subtasks til et subprojekt
+    public List<Subtask> findSubtasksBySubprojectId(int subprojectId) {
+        String sql = "SELECT s.* FROM subtask s JOIN task t ON s.task_id = t.task_id WHERE t.subproject_id = ?";
+        return jdbcTemplate.query(sql, new SubtaskRowMapper(), subprojectId);
+    }
+
+    // sletter en subtask
+    public void deleteSubtask(int subtaskId) {
+        jdbcTemplate.update("DELETE FROM subtask WHERE subtask_id = ?", subtaskId);
     }
 
 }
