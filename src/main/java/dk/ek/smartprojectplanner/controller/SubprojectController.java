@@ -6,8 +6,10 @@ import dk.ek.smartprojectplanner.model.Task;
 import dk.ek.smartprojectplanner.service.ProjectService;
 import dk.ek.smartprojectplanner.service.SubprojectService;
 import dk.ek.smartprojectplanner.service.TaskService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,6 +36,7 @@ public class SubprojectController {
         model.addAttribute("project", project);
         return "createSubproject";
     }
+
     // See all subprojects (Jenny's page)
     @GetMapping("/projects/{projectId}/subprojects/all")
     public String getSubProjects(@PathVariable int projectId, Model model) {
@@ -44,20 +47,23 @@ public class SubprojectController {
         model.addAttribute("projectId", projectId);
         model.addAttribute("project", project);
         List<Task> tasks = projectService.findTasksByProjectId(projectId);
-        model.addAttribute("taskCount", tasks.size() );
+        model.addAttribute("taskCount", tasks.size());
         model.addAttribute("totalHours", taskService.totalHours(tasks));
 
         return "seeAllSubprojects";
     }
+
     // Gem delprojektet
     @PostMapping("/projects/{projectId}/subprojects/create")
     public String createSubproject(@PathVariable int projectId,
-                                   @RequestParam String subprojectName,
-                                   @RequestParam(required = false) String subprojectDescription,
+                                   @Valid @ModelAttribute("subproject") Subproject subproject,
+                                   BindingResult result,
                                    Model model) {
 
-        // nyt delprojekt
-        Subproject subproject = new Subproject(0, projectId, subprojectName, subprojectDescription);
+        if (result.hasErrors()) {
+            model.addAttribute("project", projectService.getProjectById(projectId));
+            return "createSubproject";
+        }
         try {
             subprojectService.saveNewSubproject(projectId, subproject);
             return "redirect:/projects/" + projectId + "/subprojects/all";
@@ -66,7 +72,6 @@ public class SubprojectController {
             model.addAttribute("error", exception.getMessage());
             return "createSubproject";
         }
-
     }
 
     // viser edit-siden med delprojektets data
@@ -85,14 +90,22 @@ public class SubprojectController {
     // gemmer ændringerne
     @PostMapping("/subprojects/{subprojectId}/update")
     public String updateSubproject(@PathVariable int subprojectId,
-                                   @RequestParam String subprojectName,
-                                   @RequestParam (required = false) String subprojectDescription) {
+                                   @Valid @ModelAttribute("subproject") Subproject subproject,
+                                   BindingResult result, Model model) {
         // henter det gamle delprojekt
         Subproject existingSubproject = subprojectService.findSubprojectById(subprojectId);
         if (existingSubproject == null) return "redirect:/projects";
-        subprojectService.updateSubproject(subprojectId, new Subproject(subprojectId, existingSubproject.getProjectId(),
-                subprojectName,subprojectDescription));
-        return "redirect:/projects/" + existingSubproject.getProjectId() + "/subprojects/all";
+
+        int projectId = existingSubproject.getProjectId();
+        subproject.setSubprojectId(subprojectId);
+        subproject.setProjectId(projectId);
+
+        if (result.hasErrors()) {
+            model.addAttribute("project", projectService.getProjectById(projectId));
+            return "editSubproject";
+        }
+        subprojectService.updateSubproject(subprojectId, subproject);
+        return "redirect:/projects/" + projectId + "/subprojects/all";
     }
 
     // viser "er du sikker?" siden
@@ -122,4 +135,3 @@ public class SubprojectController {
         return "redirect:/projects/" + subproject.getProjectId() + "/subprojects/all";
     }
 }
-
