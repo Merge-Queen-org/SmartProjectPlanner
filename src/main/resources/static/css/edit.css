@@ -41,7 +41,7 @@ body {
 }
 
 .edit-header h1 {
-    font-size: 38px;
+    font-size: 28px;
     font-weight: 700;
     color: #111827;
     margin: 0;
@@ -49,7 +49,7 @@ body {
 
 .edit-header p {
     color: #526078;
-    font-size: 23px;
+    font-size: 15px;
     margin: 0 0 5px;
 }
 
@@ -57,7 +57,7 @@ body {
 /* Close button */
 
 .close-x {
-    font-size: 36px;
+    font-size: 28px;
     line-height: 1;
     color: #334155;
     text-decoration: none;
@@ -89,11 +89,11 @@ body {
 .form-group {
     display: flex;
     flex-direction: column;
-    margin-bottom: 27px;
+    margin-bottom: 18px;
 }
 
 .form-group label {
-    font-size: 23px;
+    font-size: 15px;
     font-weight: 700;
     color: #111827;
     margin-bottom: 12px;
@@ -106,11 +106,11 @@ body {
 .form-group textarea,
 .form-group select {
     width: 100%;
-    padding: 16px 20px;
+    padding: 10px 24px;
     border: 1.5px solid #bfd0e5;
     border-radius: 12px;
     font-family: inherit;
-    font-size: 20px;
+    font-size: 14px;
     color: #111827;
     background-color: white;
     box-sizing: border-box;
@@ -120,12 +120,12 @@ body {
 
 .form-group input,
 .form-group select {
-    height: 66px;
+    height: 48px;
 }
 
 .form-group textarea {
     resize: vertical;
-    min-height: 180px;
+    min-height: 110px;
 }
 
 
@@ -162,9 +162,9 @@ body {
 
 .cancel-button,
 .save-button {
-    padding: 18px 30px;
+    padding: 12px 24px;
     border-radius: 12px;
-    font-size: 20px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     text-decoration: none;
@@ -216,30 +216,8 @@ body {
         padding: 24px;
     }
 
-    .edit-header h1 {
-        font-size: 28px;
-    }
-
-    .edit-header p {
-        font-size: 18px;
-    }
-
-    .close-x {
-        font-size: 30px;
-    }
-
     .edit-card {
         padding: 24px;
-    }
-
-    .form-group label {
-        font-size: 18px;
-    }
-
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-        font-size: 16px;
     }
 
     .form-actions {
@@ -251,6 +229,5 @@ body {
     .cancel-button,
     .save-button {
         padding: 14px 18px;
-        font-size: 15px;
     }
 }
