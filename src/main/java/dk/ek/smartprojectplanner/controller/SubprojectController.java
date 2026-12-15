@@ -34,6 +34,7 @@ public class SubprojectController {
         Project project = projectService.getProjectById(projectId);
         if (project == null) return "redirect:/projects";
         model.addAttribute("project", project);
+        model.addAttribute("subproject", new Subproject());
         return "createSubproject";
     }
 
