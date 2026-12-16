@@ -7,13 +7,20 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * Service for handling projects and creating project summaries.
+ */
 @Service
 public class ProjectService {
     private final ProjectRepository projectRepository;
     private final CalculateService calculateService;
     private final TaskService taskService;
-
+    /**
+     * Creates a ProjectService with the required services.
+     * @param projectRepository handles project database operations
+     * @param calculateService handles project calculations
+     * @param taskService handles task operations
+     */
     public ProjectService(ProjectRepository projectRepository, CalculateService calculateService, TaskService taskService) {
         this.projectRepository = projectRepository;
         this.calculateService = calculateService;
@@ -47,8 +54,11 @@ public class ProjectService {
     public List<Task> findTasksByProjectId(int projectId){
         return projectRepository.findTasksByProjectId(projectId);
     }
-
-    // henter alle projekter med timer, arbejdsdage og risiko
+    /**
+     * Creates summaries for all projects.
+     * Each summary includes hours, working days and risk.
+     * @return list of project summaries
+     */
     public List<ProjectSummary> getAllProjectSummaries() {
         List<ProjectSummary> summaries = new ArrayList<>();
 
@@ -58,7 +68,12 @@ public class ProjectService {
         return summaries;
     }
 
-    // laver et overblik for ét projekt
+    /**
+     * Creates a summary for one project.
+     * Calculates total hours, remaining hours, working days and risk.
+     * @param project the project to create a summary for
+     * @return a summary of the project
+     */
     private ProjectSummary createSummery(Project project) {
         List<Task> tasks = projectRepository.findTasksByProjectId(project.getProjectId());
 

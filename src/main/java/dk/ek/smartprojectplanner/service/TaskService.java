@@ -7,7 +7,7 @@ import dk.ek.smartprojectplanner.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+/**Service for handling tasks, subtasks and employees.*/
 @Service
 public class TaskService {
 
@@ -17,28 +17,29 @@ public class TaskService {
         this.taskRepository = taskRepository;
     }
 
-    // User story 5: Opret opgave
+    /** Creates a new task.*/
     public void createTask(Task task) {
         // send videre til repository
         taskRepository.createTask(task);
     }
 
-    // henter en task
+    /** Finds a task by its ID. */
     public Task findTaskById(int taskId) {
         return taskRepository.findTaskById(taskId);
     }
 
-    // gemmer ændringer
+    /** Updates an existing task.*/
     public void updateTask(Task task) {
         taskRepository.updateTask(task);
     }
 
-    // henter alle medarbejdere
+    /** Gets all employees.*/
     public List<Employee> findAllEmployees() {
         return taskRepository.findAllEmployees();
     }
 
-    // finder medarbejder ud fra det indtastede navn, opretter hvis den ikke findes (0 = ingen)
+    /** Finds an employee by name or creates a new one if not found.
+     * Returns 0 if no name is provided.*/
     public int resolveEmployeeId(String name) {
         if (name == null || name.isBlank()) {
             return 0;
@@ -46,32 +47,32 @@ public class TaskService {
         return taskRepository.findOrCreateEmployee(name.trim());
     }
 
-    // gemmer en ny subtask
+    /** Creates a new subtask.*/
     public void createSubtask(Subtask subtask) {
         taskRepository.createSubtask(subtask);
     }
 
-    // henter alle tasks for et subprojekt
+    /** Finds all tasks for a given subproject ID. */
     public List<Task> findTasksBySubprojectId(int subprojectId) {
         return taskRepository.findTasksBySubprojectId(subprojectId);
     }
 
-    // henter navnet på en medarbejder
+    /** Finds the name of an employee by their ID. */
     public String findEmployeeName(int employeeId) {
         return taskRepository.findEmployeeName(employeeId);
     }
 
-    // henter subtasks til et subprojekt
+    /** Finds all subtasks for a given subproject ID. */
     public List<Subtask> findSubtasksBySubprojectId(int subprojectId) {
         return taskRepository.findSubtasksBySubprojectId(subprojectId);
     }
 
-    // sletter en subtask
+    /** Deletes a subtask by its ID. */
     public void deleteSubtask(int subtaskId) {
         taskRepository.deleteSubtask(subtaskId);
     }
 
-    // lægger de estimerede timer sammen for en liste af tasks
+    /** Calculates the total estimated hours for a list of tasks. */
     public int totalHours(List<Task> tasks) {
         int hours = 0;
         for (Task task : tasks) {
