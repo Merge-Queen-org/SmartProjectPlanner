@@ -21,21 +21,6 @@
         </p>
     </div>
 
-    <dl class="inner-delete-summary-card">
-        <div>
-            <dt>Project</dt>
-            <dd th:text="${project.projectName}">Website Design</dd>
-        </div>
-        <div>
-            <dt>Tasks</dt>
-            <dd th:text="${taskCount}">3</dd>
-        </div>
-        <div>
-            <dt>Estimate</dt>
-            <dd th:text="${totalHours + ' h'}"> 64 h</dd>
-        </div>
-    </dl>
-
     <form th:action="@{/subprojects/{subprojectId}/delete(subprojectId=${subproject.subprojectId})}"
           method="post" class="delete-buttons">
         <a class="button light" th:href="@{/projects/{projectId}/subprojects/all(projectId=${project.projectId})}">Back</a>

@@ -106,7 +106,8 @@ public class TaskController {
         Subtask subtask = new Subtask(0, taskId, subtaskName, false);
         // ny subtask, ikke færdig
         taskService.createSubtask(subtask);
-        return "redirect:/tasks/" + taskId + "/edit";
+        Task task = taskService.findTaskById(taskId);
+        return "redirect:/subprojects/" + task.getSubprojectId() + "/tasks";
     }
 
     // viser alle tasks for et subprojekt
