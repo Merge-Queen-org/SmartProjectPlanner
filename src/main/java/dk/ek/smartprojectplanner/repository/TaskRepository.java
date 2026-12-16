@@ -15,16 +15,25 @@ import java.sql.PreparedStatement;
 import java.sql.Statement;
 
 import java.util.List;
-
+/**
+ * Repository class responsible for handling database operations related to tasks,subtasks and employees.
+ * It uses JdbcTemplate to execute SQL queries and update records in the database.
+ */
 @Repository
 public class TaskRepository {
 
     private final JdbcTemplate jdbcTemplate;
-
+    /**
+     * Constructs a TaskRepository with the required JdbcTemplate.
+     * @param jdbcTemplate used to execute SQL queries and update database records
+     */
     public TaskRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    /**
+     * Creates a new task in the database.
+     */
     // User story 5: Opret opgave
     public void createTask(Task task) {
         // gem ny opgave
@@ -41,13 +50,17 @@ public class TaskRepository {
                 task.getTaskStartDate(),
                 task.getTaskDueDate());
     }
-
+/**
+ * Finds a task in the database using its ID.
+ */
     // henter en task ud fra id
     public Task findTaskById(int taskId) {
         String sql = "SELECT * FROM task WHERE task_id = ?";
         return jdbcTemplate.queryForObject(sql, new TaskRowMapper(), taskId);
     }
-
+/**
+ * Updates an existing task in the database.
+ */
     // gemmer ændringerne
     public void updateTask(Task task) {
         String sql = "UPDATE task SET employee_id = ?, task_name = ?, task_status = ?, task_priority = ?, task_description = ?, task_estimated_hours = ?, " +
@@ -56,12 +69,18 @@ public class TaskRepository {
                 task.getTaskName(), task.getTaskStatus().name(), task.getPriority().name(),
                 task.getTaskDescription(), task.getTaskEstimatedHours(), task.getTaskStartDate(), task.getTaskDueDate(), task.getTaskId());
     }
-
+    /**
+     * Retrieves all employees from the database, ordered by employee name.
+     * @return a list of all employees
+     */
     // henter alle medarbejdere til assignee-dropdown
     public List<Employee> findAllEmployees() {
         return jdbcTemplate.query("SELECT * FROM employee ORDER BY employee_name", new EmployeeRowMapper());
     }
-
+/**
+ * Finds an employee by name.
+ * If the employee does not exist, a new employee is created.
+ */
     // finder medarbejder ud fra navn, ellers oprettes en ny
     public int findOrCreateEmployee(String name) {
         List<Integer> ids = jdbcTemplate.queryForList(
