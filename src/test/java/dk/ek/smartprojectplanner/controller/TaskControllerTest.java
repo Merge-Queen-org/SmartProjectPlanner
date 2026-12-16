@@ -106,11 +106,14 @@ class TaskControllerTest {
 
     @Test
     void createSubtask() throws Exception {
+        Task task = new Task();
+        task.setSubprojectId(4);
+        when(taskService.findTaskById(3)).thenReturn(task);
 
         mockMvc.perform(post("/tasks/3/subtasks/create")
                         .param("subtaskName", "Design Golden Starts"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/tasks/3/edit"));
+                .andExpect(redirectedUrl("/subprojects/4/tasks"));
         verify(taskService).createSubtask(any(Subtask.class));
     }
 
