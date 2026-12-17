@@ -1,0 +1,233 @@
+
+/* =========================================
+   GENERAL PAGE
+========================================= */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f5f7fb;
+    color: #172b38;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.edit-container {
+    width: 90%;
+    max-width: 884px;
+    margin: 60px auto;
+    padding: 0;
+}
+
+
+/* =========================================
+   FORM HEADER
+========================================= */
+
+.edit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: white;
+    padding: 28px 42px;
+    border-bottom: 1px solid #dce1e8;
+    border-radius: 20px 20px 0 0;
+}
+
+.edit-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.edit-header p {
+    color: #526078;
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+
+/* Close button */
+
+.close-x {
+    font-size: 28px;
+    line-height: 1;
+    color: #334155;
+    text-decoration: none;
+    font-weight: 300;
+    margin-left: 20px;
+}
+
+.close-x:hover {
+    color: #2455d6;
+}
+
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.edit-card {
+    background-color: white;
+    padding: 32px 42px;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+
+/* Inputs, textarea and dropdown */
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 24px;
+    border: 1.5px solid #bfd0e5;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #111827;
+    background-color: white;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input,
+.form-group select {
+    height: 48px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+
+/* Input focus */
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #2455d6;
+    box-shadow: 0 0 0 3px rgba(36, 85, 214, 0.1);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 18px;
+    margin: 0 -42px -32px;
+    padding: 28px 42px;
+    border-top: 1px solid #dce1e8;
+}
+
+
+/* Shared button styling */
+
+.cancel-button,
+.save-button {
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Cancel button */
+
+.cancel-button {
+    background-color: white;
+    color: #111827;
+    border: 1.5px solid #bfd0e5;
+}
+
+.cancel-button:hover {
+    background-color: #f1f5f9;
+}
+
+
+/* Save button */
+
+.save-button {
+    background-color: #0645d8;
+    color: white;
+    border: none;
+}
+
+.save-button:hover {
+    background-color: #1945bd;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .edit-container {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    .edit-header {
+        padding: 24px;
+    }
+
+    .edit-card {
+        padding: 24px;
+    }
+
+    .form-actions {
+        margin: 0 -24px -24px;
+        padding: 22px 24px;
+        gap: 10px;
+    }
+
+    .cancel-button,
+    .save-button {
+        padding: 14px 18px;
+    }
+}

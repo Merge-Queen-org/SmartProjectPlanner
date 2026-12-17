@@ -1,14 +1,46 @@
 <!DOCTYPE html>
-<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Smart Project Planner</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
 </head>
 <body>
-    <h1>Smart Project Planner</h1>
-    <p>Hello Girls 🚀</p>
 
-    <h1> 🥳 WELCOME BACK TO DENMARK JENNY 🇩🇰</h1>
+<header th:replace="~{fragments :: header}"></header>
+
+<section class="hero hero-blue">
+    <div class="hero-text">
+        <p class="small">Alpha Solutions · Project calculation</p>
+
+        <h1>
+            Plan every client project.<br>
+            Know the real time cost.
+        </h1>
+
+        <p class="hero-lead">
+            Internal tool for project managers in Copenhagen, Oslo, New Jersey, L.A. and Dallas.
+        </p>
+
+        <a th:href="@{/projects}" class="button">See all projects</a>
+        <a th:href="@{/projects/create}" class="button light">+ Create project</a>
+    </div>
+    <img th:src="@{/images/home.png}" alt="Team planning a project" class="hero-img">
+</section>
+
+<section class="steps">
+    <div class="step"><span class="num">1</span>
+        <h3>Create a client project</h3>
+        <p>Choose the office, give it a name, a start date and a deadline.</p></div>
+    <div class="step"><span class="num">2</span>
+        <h3>Break it down</h3>
+        <p>Add subprojects, tasks and subtasks with estimated hours.</p></div>
+    <div class="step"><span class="num">3</span>
+        <h3>Check the deadline</h3>
+        <p>See the total hours and how many hours per day the team needs.</p></div>
+</section>
+<footer th:replace="~{fragments :: footer}"></footer>
 
 </body>
 </html>

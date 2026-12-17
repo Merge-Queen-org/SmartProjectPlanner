@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Edit Project - Smart Project Planner</title>
+
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" th:href="@{/css/edit.css}">
+
+<body>
+
+<!-- Navigation -->
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="edit-container">
+
+  <!-- Form header -->
+  <div class="edit-header">
+
+    <div>
+      <p th:text="${project.projectName}">Website redesign</p>
+      <h1>Edit Project</h1>
+    </div>
+
+    <a th:href="@{/projects}" class="close-x">&times;</a>
+
+  </div>
+
+  <!-- Form card -->
+  <section class="edit-card">
+
+    <form th:action="@{/projects/edit/{id}(id=${project.projectId})}"
+          th:object="${project}"
+          method="post">
+
+      <!-- Project name -->
+      <div class="form-group">
+        <label for="projectName">Project Name</label>
+
+        <input type="text"
+               id="projectName"
+               th:field="*{projectName}"
+               required>
+      </div>
+
+      <!-- Project description -->
+      <div class="form-group">
+        <label for="projectDescription">Project Description</label>
+
+        <textarea id="projectDescription"
+                  th:field="*{projectDescription}"
+                  rows="4"></textarea>
+      </div>
+
+
+      <!-- Office -->
+      <div class="form-group">
+        <label for="officeId">Office</label>
+
+        <select id="officeId" th:field="*{officeId}" required>
+
+          <option th:each="office : ${offices}"
+                  th:value="${office.officeId}"
+                  th:text="${office.officeName}">
+          </option>
+
+        </select>
+      </div>
+
+      <!-- Project Start Date -->
+      <div class="form-group">
+        <label for="projectStartDate">Project Start Date</label>
+
+        <input type="date"
+               id="projectStartDate"
+               th:field="*{projectStartDate}"
+               required>
+      </div>
+
+      <!-- Deadline -->
+      <div class="form-group">
+        <label for="projectDeadline">Deadline</label>
+
+        <input type="date"
+               id="projectDeadline"
+               th:field="*{projectDeadline}"
+               required>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-actions">
+
+        <a th:href="@{/projects}" class="cancel-button">
+          Cancel
+        </a>
+
+        <button type="submit" class="save-button">
+          Save changes
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+</main>
+
+<!-- Footer -->
+<div th:replace="~{fragments :: footer}"></div>
+
+</body>
+</html>

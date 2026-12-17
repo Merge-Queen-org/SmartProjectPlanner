@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>All Projects - Smart Project Planner</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/showAllProjects.css}">
+
+</head>
+
+<body>
+
+<!-- Header -->
+<div th:replace="~{fragments :: header}"></div>
+
+<!-- Main content -->
+<main>
+    <div class="container page">
+
+        <!-- Page heading -->
+        <div class="page-header">
+
+            <div>
+                <h1>All projects</h1>
+
+                <p class="page-subtitle">
+                    Alpha Solutions -
+                    <span th:text="${#lists.size(projects)}">4</span>
+                    projects
+                </p>
+            </div>
+
+            <a href="/projects/create" class="btn btn-primary">
+                + Create project
+            </a>
+
+        </div>
+
+
+        <!-- Project cards -->
+        <section class="project-grid" th:unless="${#lists.isEmpty(projects)}">
+
+            <article class="project-card"
+                     th:each="projectSummary : ${projects}">
+
+                <!-- Project name and description -->
+                <div class="project-card-top">
+
+                    <div class="project-card-text">
+
+                        <h2 th:text="${projectSummary.project.projectName}">
+                            Website redesign
+                        </h2>
+
+                        <p class="project-card-description"
+                           th:text="${projectSummary.project.projectDescription}">
+                            New responsive website for Alpha Solutions.
+                        </p>
+
+                        <div class="office-chip">
+                              <span th:text="${projectSummary.project.officeName}">
+                                  Copenhagen
+                              </span>
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- Deadline, total hours and number of tasks -->
+                <dl class="project-stats">
+
+                    <div>
+                        <dt>Deadline</dt>
+                        <dd th:text="${#temporals.format(projectSummary.project.projectDeadline, 'dd MMM')}">
+                            15 Mar
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Total</dt>
+                        <dd th:text="${projectSummary.totalHours + ' h'}">
+                            180 h
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Tasks</dt>
+                        <dd th:text="${projectSummary.taskCount}">
+                            14
+                        </dd>
+                    </div>
+
+                </dl>
+
+
+                <!-- Subproject, Edit and Delete buttons -->
+                <div class="project-card-actions">
+
+                    <form th:action="@{/projects/{projectId}/subprojects/all(projectId=${projectSummary.project.projectId})}"
+                          method="get">
+
+                        <button type="submit" class="btn btn-secondary">
+                            See all subprojects
+                        </button>
+
+                    </form>
+
+                    <form th:action="@{/projects/edit/{id}(id=${projectSummary.project.projectId})}"
+                          method="get">
+                        <button type="submit" class="btn btn-secondary">Edit</button>
+                    </form>
+
+                    <form th:action="@{/projects/{projectId}/delete(projectId=${projectSummary.project.projectId})}"
+                          method="get">
+
+                        <button type="submit" class="btn btn-danger">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Message if there are no projects -->
+        <div class="empty-state" th:if="${#lists.isEmpty(projects)}">
+
+            <h2>No projects found</h2>
+            <p>Create your first project to get started.</p>
+            <a href="/projects/create" class="btn btn-primary">+ Create project</a>
+
+        </div>
+
+        <!-- Back button -->
+        <div class="back-actions">
+            <form th:action="@{/}" method="get">
+                <button type="submit" class="btn btn-secondary"> Back </button>
+            </form>
+        </div>
+
+
+    </div>
+</main>
+<!-- Footer -->
+<div th:replace="~{fragments :: footer}"></div>
+
+
+</body>
+</html>
