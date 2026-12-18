@@ -55,7 +55,6 @@ Vi arbejder med Scrum og bruger **GitHub Projects** som board.
 * `feature-branch/US<nr>-navn`: nye funktioner, fx `feature-branch/US1-opret-projekt`
 * `fix/<US-nr>-navn`: rettelse af fejl
 
-Ved slutningen af hvert sprint merges `develop` ind i `main`.
 
 ## Pull Requests
 
